@@ -11,6 +11,7 @@ public class Stater extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         SceneManager.setStage(stage);
+
         SceneManager.switchPage();
     }
 }

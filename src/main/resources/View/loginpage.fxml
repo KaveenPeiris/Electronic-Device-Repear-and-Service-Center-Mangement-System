@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<HBox prefHeight="540.0" prefWidth="880.0" style="-fx-background-color: #ffffff;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Login.LoginController">
+    <children>
+        <!-- Left Split Pane: ReTech Login Form -->
+        <VBox alignment="CENTER_LEFT" prefWidth="440.0" spacing="12.0" style="-fx-background-color: #ffffff;" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets bottom="32.0" left="48.0" right="48.0" top="32.0" />
+            </padding>
+            <children>
+                <!-- Brand Header -->
+                <HBox alignment="CENTER_LEFT" prefHeight="4.0" prefWidth="269.0" spacing="8.0">
+                    <children>
+                        <Label prefHeight="54.0" prefWidth="152.0" style="-fx-text-fill: #0f172a;" text="ReTech">
+                            <font>
+                                <Font name="System Bold" size="36.0" />
+                            </font>
+                        </Label>
+                  <ImageView fitHeight="86.0" fitWidth="99.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../Images/5d4dd235f39f85d7ec9a778a4cecf34e.jpg" />
+                     </image>
+                  </ImageView>
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="4.0" />
+                    </VBox.margin>
+                </HBox>
+
+                <Label style="-fx-text-fill: #0f172a;" text="Log in to your Account">
+                    <font>
+                        <Font name="System Bold" size="25.0" />
+                    </font>
+                </Label>
+                <Label prefHeight="32.0" prefWidth="386.0" style="-fx-text-fill: #64748b;" text="ReTech – Electronic Device Repair &amp; Service Center Management" wrapText="true">
+                    <font>
+                        <Font size="12.5" />
+                    </font>
+                </Label>
+
+                <!-- Quick Role Fill Buttons -->
+                <HBox spacing="12.0">
+                    <VBox.margin>
+                        <Insets top="4.0" />
+                    </VBox.margin>
+                </HBox>
+
+                <!-- Divider -->
+                <HBox alignment="CENTER" spacing="10.0">
+                    <children>
+                        <Region prefHeight="1.0" style="-fx-background-color: #e2e8f0;" HBox.hgrow="ALWAYS" />
+                        <Region prefHeight="1.0" style="-fx-background-color: #e2e8f0;" HBox.hgrow="ALWAYS" />
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="2.0" top="2.0" />
+                    </VBox.margin>
+                </HBox>
+                  <Label prefHeight="18.0" prefWidth="57.0" style="-fx-text-fill: #334155; -fx-font-size: 12px; -fx-font-weight: bold;" text="Username" />
+
+                <!-- Username Field -->
+                <VBox spacing="5.0">
+                    <children>
+                        <TextField fx:id="usernameField" prefHeight="38.0" prefWidth="345.0" promptText="Enter username" style="-fx-background-color: #f8fafc; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-radius: 6px; -fx-background-radius: 6px; -fx-padding: 0 12 0 12; -fx-font-size: 13px;" />
+                    </children>
+                </VBox>
+
+                <!-- Password Field -->
+                <VBox spacing="5.0">
+                    <children>
+                        <Label style="-fx-text-fill: #334155; -fx-font-size: 12px; -fx-font-weight: bold;" text="Password" />
+                        <PasswordField fx:id="passwordField" prefHeight="40.0" promptText="Enter password" style="-fx-background-color: #f8fafc; -fx-text-fill: #0f172a; -fx-prompt-text-fill: #94a3b8; -fx-border-color: #cbd5e1; -fx-border-radius: 6px; -fx-background-radius: 6px; -fx-padding: 0 12 0 12; -fx-font-size: 13px;" />
+                    </children>
+                </VBox>
+
+                <!-- Remember Me & Forgot Password -->
+                <HBox alignment="CENTER_LEFT">
+                    <children>
+                        <CheckBox fx:id="rememberCheckBox" mnemonicParsing="false" selected="true" style="-fx-text-fill: #475569; -fx-font-size: 12px;" text="Remember me" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Hyperlink fx:id="forgotPasswordLink" onAction="#handleForgotPassword" style="-fx-text-fill: #0b57d0; -fx-font-size: 12px;" text="Forgot Password?" />
+                    </children>
+                </HBox>
+
+                <!-- Validation & Error Message Label -->
+                <Label fx:id="errorLabel" maxWidth="1.7976931348623157E308" style="-fx-text-fill: #dc2626; -fx-font-size: 12px; -fx-font-weight: bold;" wrapText="true" />
+
+                <!-- Login & Clear / Reset Buttons -->
+                <HBox spacing="10.0">
+                    <children>
+                        <Button fx:id="loginButton" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogin" prefHeight="40.0" style="-fx-background-color: #0b57d0; -fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6px; -fx-cursor: hand;" text="Log in" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="resetButton" mnemonicParsing="false" onAction="#handleReset" prefHeight="40.0" prefWidth="125.0" style="-fx-background-color: #f1f5f9; -fx-text-fill: #334155; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-border-color: #cbd5e1; -fx-border-radius: 6px; -fx-background-radius: 6px; -fx-cursor: hand;" text=" Reset" />
+                    </children>
+                </HBox>
+
+                <!-- Bottom Footer -->
+                <HBox alignment="CENTER" spacing="4.0">
+                    <children>
+                        <Label style="-fx-text-fill: #64748b; -fx-font-size: 12px;" text="Need service desk access?" />
+                        <Hyperlink onAction="#handleRequestAccess" style="-fx-text-fill: #0b57d0; -fx-font-size: 12px; -fx-font-weight: bold;" text="Contact Supervisor" />
+                    </children>
+                    <VBox.margin>
+                        <Insets top="4.0" />
+                    </VBox.margin>
+                </HBox>
+            </children>
+        </VBox>
+
+        <!-- Right Split Pane: Blue Showcase Panel -->
+        <VBox alignment="CENTER" prefWidth="440.0" spacing="24.0" style="-fx-background-color: #0b57d0;" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets bottom="36.0" left="40.0" right="40.0" top="36.0" />
+            </padding>
+            <children>
+                <StackPane prefHeight="250.0" prefWidth="320.0">
+                    <children>
+                        <Circle fill="#1967d2" opacity="0.55" radius="115.0" />
+                        <Circle fill="#1e74e8" opacity="0.45" radius="82.0" />
+                        <HBox alignment="CENTER" spacing="18.0">
+                            <children>
+                                <VBox alignment="CENTER" spacing="16.0">
+                                    <children>
+                                        <StackPane prefHeight="42.0" prefWidth="42.0" style="-fx-background-color: #ffffff; -fx-background-radius: 21px;">
+                                            <children>
+                                                <Label style="-fx-text-fill: #db2777;" text="DX">
+                                                    <font>
+                                                        <Font name="System Bold" size="13.0" />
+                                                    </font>
+                                                </Label>
+                                            </children>
+                                        </StackPane>
+                                        <StackPane prefHeight="42.0" prefWidth="42.0" style="-fx-background-color: #ffffff; -fx-background-radius: 21px;">
+                                            <children>
+                                                <Circle fill="#0b57d0" radius="9.0" />
+                                                <Circle fill="#ffffff" radius="3.5" />
+                                            </children>
+                                        </StackPane>
+                                        <StackPane prefHeight="42.0" prefWidth="42.0" style="-fx-background-color: #ffffff; -fx-background-radius: 21px;">
+                                            <children>
+                                                <Label style="-fx-text-fill: #0b57d0;" text="R">
+                                                    <font>
+                                                        <Font name="System Bold" size="16.0" />
+                                                    </font>
+                                                </Label>
+                                            </children>
+                                        </StackPane>
+                                    </children>
+                                </VBox>
+                                <Rectangle arcHeight="4.0" arcWidth="4.0" fill="#5aa2ff" height="4.0" width="24.0" />
+                                <VBox prefWidth="175.0" spacing="10.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10px;">
+                                    <padding>
+                                        <Insets bottom="12.0" left="12.0" right="12.0" top="10.0" />
+                                    </padding>
+                                    <children>
+                                        <HBox spacing="5.0">
+                                            <children>
+                                                <Circle fill="#ff5f56" radius="3.5" />
+                                                <Circle fill="#ffbd2e" radius="3.5" />
+                                                <Circle fill="#27c93f" radius="3.5" />
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="8.0" style="-fx-background-color: #f8fafc; -fx-background-radius: 6px; -fx-padding: 6;">
+                                            <children>
+                                                <Circle fill="#4a90e2" radius="11.0" />
+                                                <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Rectangle arcHeight="3.0" arcWidth="3.0" fill="#cbd5e1" height="5.0" width="75.0" />
+                                                        <Rectangle arcHeight="3.0" arcWidth="3.0" fill="#e2e8f0" height="4.0" width="52.0" />
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="8.0" style="-fx-background-color: #f8fafc; -fx-background-radius: 6px; -fx-padding: 6;">
+                                            <children>
+                                                <Circle fill="#10b981" radius="11.0" />
+                                                <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Rectangle arcHeight="3.0" arcWidth="3.0" fill="#cbd5e1" height="5.0" width="84.0" />
+                                                        <Rectangle arcHeight="3.0" arcWidth="3.0" fill="#e2e8f0" height="4.0" width="46.0" />
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+                                        <HBox alignment="CENTER_LEFT" spacing="8.0" style="-fx-background-color: #f8fafc; -fx-background-radius: 6px; -fx-padding: 6;">
+                                            <children>
+                                                <Circle fill="#f59e0b" radius="11.0" />
+                                                <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Rectangle arcHeight="3.0" arcWidth="3.0" fill="#cbd5e1" height="5.0" width="68.0" />
+                                                        <Rectangle arcHeight="3.0" arcWidth="3.0" fill="#e2e8f0" height="4.0" width="58.0" />
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </StackPane>
+
+                <VBox alignment="CENTER" spacing="8.0">
+                    <children>
+                        <Label style="-fx-text-fill: #ffffff;" text="Manage every repair ticket.">
+                            <font>
+                                <Font name="System Bold" size="18.0" />
+                            </font>
+                        </Label>
+                        <Label alignment="CENTER" style="-fx-text-fill: #dbeafe; -fx-font-size: 12.5px;" text="Track diagnostics, spare parts, and device handovers in ReTech." wrapText="true" />
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </children>
+</HBox>
