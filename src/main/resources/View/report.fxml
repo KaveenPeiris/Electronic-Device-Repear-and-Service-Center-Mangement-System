@@ -19,7 +19,7 @@
 <BorderPane prefHeight="860.0" prefWidth="1440.0"
             style="-fx-background-color: linear-gradient(to bottom right, #e0e7ff 0%, #f8fafc 45%, #e0f2fe 100%); -fx-font-family: 'Segoe UI', 'Inter', 'Roboto', sans-serif;"
             xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="View.Reports">
+            fx:controller="Conroller.Reports.ReportsController">
 
     <!-- LEFT DARK NAVIGATION SIDEBAR -->
     <left>
