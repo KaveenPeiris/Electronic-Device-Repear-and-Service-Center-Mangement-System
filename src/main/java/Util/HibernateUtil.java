@@ -1,4 +1,4 @@
-package db;
+package Util;
 
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
