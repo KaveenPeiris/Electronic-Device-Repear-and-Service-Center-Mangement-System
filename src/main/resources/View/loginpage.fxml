@@ -94,7 +94,7 @@
                     <children>
                         <CheckBox fx:id="rememberCheckBox" mnemonicParsing="false" selected="true" style="-fx-text-fill: #475569; -fx-font-size: 12px;" text="Remember me" />
                         <Region HBox.hgrow="ALWAYS" />
-                        <Hyperlink fx:id="forgotPasswordLink" onAction="#handleForgotPassword" style="-fx-text-fill: #0b57d0; -fx-font-size: 12px;" text="Forgot Password?" />
+                        <Hyperlink fx:id="forgotPasswordLink" onAction="#LinkForgotPasswordOnAction" style="-fx-text-fill: #0b57d0; -fx-font-size: 12px;" text="Forgot Password?" />
                     </children>
                 </HBox>
 
@@ -104,17 +104,13 @@
                 <!-- Login & Clear / Reset Buttons -->
                 <HBox spacing="10.0">
                     <children>
-                        <Button fx:id="loginButton" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogin" prefHeight="40.0" style="-fx-background-color: #0b57d0; -fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6px; -fx-cursor: hand;" text="Log in" HBox.hgrow="ALWAYS" />
-                        <Button fx:id="resetButton" mnemonicParsing="false" onAction="#handleReset" prefHeight="40.0" prefWidth="125.0" style="-fx-background-color: #f1f5f9; -fx-text-fill: #334155; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-border-color: #cbd5e1; -fx-border-radius: 6px; -fx-background-radius: 6px; -fx-cursor: hand;" text=" Reset" />
+                        <Button fx:id="loginButton" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#btnLoginOnAction" prefHeight="40.0" style="-fx-background-color: #0b57d0; -fx-text-fill: #ffffff; -fx-font-size: 13px; -fx-font-weight: bold; -fx-background-radius: 6px; -fx-cursor: hand;" text="Log in" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="resetButton" mnemonicParsing="false" onAction="#btnResetOnAction" prefHeight="40.0" prefWidth="125.0" style="-fx-background-color: #f1f5f9; -fx-text-fill: #334155; -fx-font-size: 12.5px; -fx-font-weight: bold; -fx-border-color: #cbd5e1; -fx-border-radius: 6px; -fx-background-radius: 6px; -fx-cursor: hand;" text=" Reset" />
                     </children>
                 </HBox>
 
                 <!-- Bottom Footer -->
                 <HBox alignment="CENTER" spacing="4.0">
-                    <children>
-                        <Label style="-fx-text-fill: #64748b; -fx-font-size: 12px;" text="Need service desk access?" />
-                        <Hyperlink onAction="#handleRequestAccess" style="-fx-text-fill: #0b57d0; -fx-font-size: 12px; -fx-font-weight: bold;" text="Contact Supervisor" />
-                    </children>
                     <VBox.margin>
                         <Insets top="4.0" />
                     </VBox.margin>
