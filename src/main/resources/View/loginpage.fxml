@@ -17,7 +17,7 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<HBox prefHeight="540.0" prefWidth="880.0" style="-fx-background-color: #ffffff;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Login.LoginController">
+<HBox prefHeight="540.0" prefWidth="880.0" style="-fx-background-color: #ffffff;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Conroller.Login.LoginController">
     <children>
         <!-- Left Split Pane: ReTech Login Form -->
         <VBox alignment="CENTER_LEFT" prefWidth="440.0" spacing="12.0" style="-fx-background-color: #ffffff;" HBox.hgrow="ALWAYS">
