@@ -1,5 +1,7 @@
 package Conroller.Login;
 
+import Service.LoginService;
+import Service.impl.LoginServiceImpl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -8,9 +10,10 @@ import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import scene.SceneManager;
 
 public class LoginController {
-
+LoginService service = new LoginServiceImpl();
     @FXML
     private Label errorLabel;
 
@@ -33,22 +36,20 @@ public class LoginController {
     private TextField usernameField;
 
     @FXML
-    void handleForgotPassword(ActionEvent event) {
+    void LinkForgotPasswordOnAction(ActionEvent event) {
 
     }
 
     @FXML
-    void handleLogin(ActionEvent event) {
+    void btnLoginOnAction(ActionEvent event) {
+        if (service.checkLoginDetails(usernameField.getText(),passwordField.getText())){
+            SceneManager.switchPage("/View/loginpage.fxml");
 
+        }
     }
 
     @FXML
-    void handleRequestAccess(ActionEvent event) {
-
-    }
-
-    @FXML
-    void handleReset(ActionEvent event) {
+    void btnResetOnAction(ActionEvent event) {
 
     }
 
