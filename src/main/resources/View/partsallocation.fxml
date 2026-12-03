@@ -69,9 +69,7 @@
                 </VBox.margin>
             </Separator>
 
-            <Button fx:id="btnLogout" maxWidth="1.7976931348623157E308" onAction="#handleLogout"
-                    style="-fx-background-color: linear-gradient(to right, #dc2626, #be123c); -fx-text-fill: #ffffff; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-padding: 11 16 11 16; -fx-background-radius: 10; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(225, 29, 72, 0.35), 10, 0, 0, 3);"
-                    text="🚪   Logout"/>
+            <Button fx:id="btnLogout" maxWidth="1.7976931348623157E308" onAction="#handleLogout" style="-fx-background-color: linear-gradient(to right, #dc2626, #be123c); -fx-text-fill: #ffffff; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-padding: 11 16 11 16; -fx-background-radius: 10; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(225, 29, 72, 0.35), 10, 0, 0, 3);" text="🚪   Logout" />
         </VBox>
     </left>
 
