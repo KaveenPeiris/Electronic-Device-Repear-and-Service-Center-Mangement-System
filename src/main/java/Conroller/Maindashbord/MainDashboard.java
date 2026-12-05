@@ -12,8 +12,9 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import scene.SceneManager;
 
-public class MainDashboard{
+public class MainDashboard {
 
     @FXML
     private Button btnCustomers;
@@ -106,17 +107,20 @@ public class MainDashboard{
     private NumberAxis yAxisCount;
 
     @FXML
-    void handleLogout(ActionEvent event) {
+    void btnCustomersOnAction(ActionEvent event) {
+        SceneManager.switchPage("/View/customermanagemet.fxml");
 
     }
 
     @FXML
-    void handleNavCustomers(ActionEvent event) {
+    void btnDashboardOnAction(ActionEvent event) {
+        SceneManager.switchPage("/View/maindashbord.fxml");
 
     }
 
     @FXML
-    void handleNavDashboard(ActionEvent event) {
+    void btnDeviceIntakeOnAction(ActionEvent event) {
+        SceneManager.switchPage("View/deviceIntake.fxml");
 
     }
 
@@ -146,17 +150,20 @@ public class MainDashboard{
     }
 
     @FXML
-    void handleNavReports(ActionEvent event) {
+    void btnRepairMgmtOnAction(ActionEvent event) {
+        SceneManager.switchPage("View/repairemagement.fxml");
 
     }
 
     @FXML
-    void handleNavSpareParts(ActionEvent event) {
+    void btnReportsOnAction(ActionEvent event) {
+        SceneManager.switchPage("View/report.fxml");
 
     }
 
     @FXML
-    void handleRefresh(ActionEvent event) {
+    void btnSparePartsOnAction(ActionEvent event) {
+        SceneManager.switchPage("View/spereparts.fxml");
 
     }
 
