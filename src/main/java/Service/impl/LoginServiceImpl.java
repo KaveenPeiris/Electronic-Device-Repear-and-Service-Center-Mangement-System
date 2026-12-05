@@ -11,11 +11,9 @@ public class LoginServiceImpl implements LoginService {
     public boolean checkLoginDetails(String userName, String Password){
         UserEntity usersEntity = loginRepository.checkUserNameandPassword(userName, Password);
 
-        if (usersEntity.getUsername().equals(userName)& usersEntity.getPassword().equals(Password)){
+        if (usersEntity.getUsername().equals(userName)&& usersEntity.getPassword().equals(Password)){
             return true;
-
         }
-
         return false;
     }
 
