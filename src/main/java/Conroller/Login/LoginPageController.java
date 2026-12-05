@@ -12,7 +12,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import scene.SceneManager;
 
-public class LoginController {
+public class LoginPageController {
 LoginService service = new LoginServiceImpl();
     @FXML
     private Label errorLabel;
@@ -43,7 +43,7 @@ LoginService service = new LoginServiceImpl();
     @FXML
     void btnLoginOnAction(ActionEvent event) {
         if (service.checkLoginDetails(usernameField.getText(),passwordField.getText())){
-            SceneManager.switchPage("/View/loginpage.fxml");
+            SceneManager.switchPage("/View/maindashbord.fxml");
 
         }
     }
