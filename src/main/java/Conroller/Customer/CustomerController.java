@@ -8,8 +8,9 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import scene.SceneManager;
 
-public class CustomerController{
+public class CustomerController {
 
     @FXML
     private Button btnAddCustomer;
@@ -96,27 +97,74 @@ public class CustomerController{
     private TextField txtSearch;
 
     @FXML
-    void handleAddCustomer(ActionEvent event) {
+    void btnAddCustomerOnAction(ActionEvent event) {
 
     }
 
     @FXML
-    void handleAutoGenerateId(ActionEvent event) {
+    void btnAutoGenerateIdOnAction(ActionEvent event) {
 
     }
 
     @FXML
-    void handleClearForm(ActionEvent event) {
+    void btnClearFormOnAction(ActionEvent event) {
 
     }
 
     @FXML
-    void handleDeleteCustomer(ActionEvent event) {
+    void btnDeleteCustomerOnAction(ActionEvent event) {
 
     }
 
     @FXML
-    void handleLogout(ActionEvent event) {
+    void btnDeviceIntakeOnAction(ActionEvent event) {
+        SceneManager.switchPage("/View/deviceIntake.fxml");
+
+    }
+
+    @FXML
+    void btnHistoryOnAction(ActionEvent event) {
+        SceneManager.switchPage("/View/repairehistory.fxml");
+
+    }
+
+    @FXML
+    void btnInvoicesOnAction(ActionEvent event) {
+        SceneManager.switchPage("/View/inoviceandpayament.fxml");
+
+
+    }
+
+    @FXML
+    void btnLogoutOnAction(ActionEvent event) {
+        SceneManager.switchPage("/View/loginpage.fxml");
+
+    }
+
+    @FXML
+    void btnPartsAllocationOnAction(ActionEvent event) {
+        SceneManager.switchPage("/View/partsallocation.fxml");
+
+    }
+
+    @FXML
+    void btnRepairMgmtOnAction(ActionEvent event) {
+        SceneManager.switchPage("/View/repairemagement.fxml");
+    }
+
+    @FXML
+    void btnReportsOnAction(ActionEvent event) {
+        SceneManager.switchPage("/View/report.fxml");
+    }
+
+    @FXML
+    void btnSparePartsOnAction(ActionEvent event) {
+        SceneManager.switchPage("/View/spereparts.fxml");
+    }
+
+    @FXML
+    void btnUpdateCustomerOnAcation(ActionEvent event) {
+        SceneManager.switchPage("");
 
     }
 
@@ -130,45 +178,4 @@ public class CustomerController{
 
     }
 
-    @FXML
-    void handleNavDeviceIntake(ActionEvent event) {
-
-    }
-
-    @FXML
-    void handleNavHistory(ActionEvent event) {
-
-    }
-
-    @FXML
-    void handleNavInvoices(ActionEvent event) {
-
-    }
-
-    @FXML
-    void handleNavPartsAllocation(ActionEvent event) {
-
-    }
-
-    @FXML
-    void handleNavRepairMgmt(ActionEvent event) {
-
-    }
-
-    @FXML
-    void handleNavReports(ActionEvent event) {
-
-    }
-
-    @FXML
-    void handleNavSpareParts(ActionEvent event) {
-
-    }
-
-    @FXML
-    void handleUpdateCustomer(ActionEvent event) {
-
-    }
-
 }
-
