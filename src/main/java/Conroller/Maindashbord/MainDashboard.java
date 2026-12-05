@@ -38,6 +38,9 @@ public class MainDashboard {
     private Button btnPartsAllocation;
 
     @FXML
+    private Button btnRefresh;
+
+    @FXML
     private Button btnRepairMgmt;
 
     @FXML
@@ -125,27 +128,34 @@ public class MainDashboard {
     }
 
     @FXML
-    void handleNavDeviceIntake(ActionEvent event) {
+    void btnHistoryOn(ActionEvent event) {
+        SceneManager.switchPage("/View/repairehistory.fxml");
+
+
 
     }
 
     @FXML
-    void handleNavHistory(ActionEvent event) {
+    void btnInvoicesOnAction(ActionEvent event) {
+        SceneManager.switchPage("View/inoviceandpayament.fxml");
 
     }
 
     @FXML
-    void handleNavInvoices(ActionEvent event) {
+    void btnLogoutOnAction(ActionEvent event) {
+        SceneManager.switchPage("View/loginpage.fxml");
 
     }
 
     @FXML
-    void handleNavPartsAllocation(ActionEvent event) {
+    void btnPartsAllocationOnAction(ActionEvent event) {
+        SceneManager.switchPage("View/partsallocation.fxml");
 
     }
 
     @FXML
-    void handleNavRepairMgmt(ActionEvent event) {
+    void btnRefreshOnAcion(ActionEvent event) {
+        SceneManager.switchPage("");
 
     }
 
