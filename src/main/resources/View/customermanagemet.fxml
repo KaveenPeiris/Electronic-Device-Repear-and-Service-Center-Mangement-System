@@ -16,25 +16,19 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="860.0" prefWidth="1440.0"
-            style="-fx-background-color: linear-gradient(to bottom right, #e0e7ff 0%, #f8fafc 45%, #e0f2fe 100%); -fx-font-family: 'Segoe UI', 'Inter', 'Roboto', sans-serif;"
-            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="Conroller.Customer.CustomerController">
+<BorderPane prefHeight="860.0" prefWidth="1440.0" style="-fx-background-color: linear-gradient(to bottom right, #e0e7ff 0%, #f8fafc 45%, #e0f2fe 100%); -fx-font-family: 'Segoe UI', 'Inter', 'Roboto', sans-serif;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Conroller.Customer.CustomerController">
 
     <!-- LEFT DARK NAVIGATION SIDEBAR -->
     <left>
-        <VBox prefWidth="260.0" spacing="6.0"
-              style="-fx-background-color: linear-gradient(to bottom, #070b14 0%, #0f172a 55%, #1e293b 100%); -fx-effect: dropshadow(three-pass-box, rgba(7, 11, 20, 0.38), 20, 0, 4, 0);">
+        <VBox prefWidth="260.0" spacing="6.0" style="-fx-background-color: linear-gradient(to bottom, #070b14 0%, #0f172a 55%, #1e293b 100%); -fx-effect: dropshadow(three-pass-box, rgba(7, 11, 20, 0.38), 20, 0, 4, 0);">
             <padding>
                 <Insets bottom="22.0" left="16.0" right="16.0" top="26.0" />
             </padding>
 
             <!-- Brand Header Card -->
-            <VBox spacing="3.0"
-                  style="-fx-background-color: rgba(255, 255, 255, 0.05); -fx-border-color: rgba(56, 189, 248, 0.28); -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 12 14 12 14;">
+            <VBox spacing="3.0" style="-fx-background-color: rgba(255, 255, 255, 0.05); -fx-border-color: rgba(56, 189, 248, 0.28); -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 12 14 12 14;">
                 <HBox alignment="CENTER_LEFT" spacing="10.0">
-                    <Label style="-fx-background-color: linear-gradient(to bottom right, #38bdf8, #2563eb); -fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 9; -fx-padding: 6 9 6 9; -fx-effect: dropshadow(three-pass-box, rgba(56, 189, 248, 0.35), 8, 0, 0, 2);"
-                           text="⚡" />
+                    <Label style="-fx-background-color: linear-gradient(to bottom right, #38bdf8, #2563eb); -fx-text-fill: #ffffff; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 9; -fx-padding: 6 9 6 9; -fx-effect: dropshadow(three-pass-box, rgba(56, 189, 248, 0.35), 8, 0, 0, 2);" text="⚡" />
                     <VBox spacing="1.0">
                         <Label style="-fx-text-fill: #f8fafc; -fx-font-size: 23px; -fx-font-weight: bold;" text="ReTech" />
                         <Label style="-fx-text-fill: #94a3b8; -fx-font-size: 11px; -fx-font-weight: bold;" text="Repair &amp; Service Center" />
@@ -48,42 +42,24 @@
                 </VBox.margin>
             </Separator>
 
-            <Button fx:id="btnDashboard" maxWidth="1.7976931348623157E308" onAction="#handleNavDashboard"
-                    style="-fx-background-color: rgba(255, 255, 255, 0.03); -fx-text-fill: #cbd5e1; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 10.5 16 10.5 16; -fx-background-radius: 10; -fx-cursor: hand;"
-                    text="📊   Dashboard" />
+            <Button fx:id="btnDashboard" maxWidth="1.7976931348623157E308" onAction="#handleNavDashboard" style="-fx-background-color: rgba(255, 255, 255, 0.03); -fx-text-fill: #cbd5e1; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 10.5 16 10.5 16; -fx-background-radius: 10; -fx-cursor: hand;" text="📊   Dashboard" />
 
             <!-- Active Sidebar Button (Customers) -->
-            <Button fx:id="btnCustomers" maxWidth="1.7976931348623157E308" onAction="#handleNavCustomers"
-                    style="-fx-background-color: linear-gradient(to right, #0284c7, #2563eb); -fx-text-fill: #ffffff; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 11 16 11 16; -fx-background-radius: 10; -fx-border-color: rgba(186, 230, 253, 0.5); -fx-border-radius: 10; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.45), 10, 0, 0, 3);"
-                    text="👥   Customers" />
+            <Button fx:id="btnCustomers" maxWidth="1.7976931348623157E308" onAction="#handleNavCustomers" style="-fx-background-color: linear-gradient(to right, #0284c7, #2563eb); -fx-text-fill: #ffffff; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 11 16 11 16; -fx-background-radius: 10; -fx-border-color: rgba(186, 230, 253, 0.5); -fx-border-radius: 10; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.45), 10, 0, 0, 3);" text="👥   Customers" />
 
-            <Button fx:id="btnDeviceIntake" maxWidth="1.7976931348623157E308" onAction="#handleNavDeviceIntake"
-                    style="-fx-background-color: rgba(255, 255, 255, 0.03); -fx-text-fill: #cbd5e1; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 10.5 16 10.5 16; -fx-background-radius: 10; -fx-cursor: hand;"
-                    text="📱   Device Intake" />
+            <Button fx:id="btnDeviceIntake" maxWidth="1.7976931348623157E308" onAction="#btnDeviceIntakeOnAction" style="-fx-background-color: rgba(255, 255, 255, 0.03); -fx-text-fill: #cbd5e1; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 10.5 16 10.5 16; -fx-background-radius: 10; -fx-cursor: hand;" text="📱   Device Intake" />
 
-            <Button fx:id="btnRepairMgmt" maxWidth="1.7976931348623157E308" onAction="#handleNavRepairMgmt"
-                    style="-fx-background-color: rgba(255, 255, 255, 0.03); -fx-text-fill: #cbd5e1; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 10.5 16 10.5 16; -fx-background-radius: 10; -fx-cursor: hand;"
-                    text="🔧   Repair Management" />
+            <Button fx:id="btnRepairMgmt" maxWidth="1.7976931348623157E308" onAction="#btnRepairMgmtOnAction" style="-fx-background-color: rgba(255, 255, 255, 0.03); -fx-text-fill: #cbd5e1; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 10.5 16 10.5 16; -fx-background-radius: 10; -fx-cursor: hand;" text="🔧   Repair Management" />
 
-            <Button fx:id="btnSpareParts" maxWidth="1.7976931348623157E308" onAction="#handleNavSpareParts"
-                    style="-fx-background-color: rgba(255, 255, 255, 0.03); -fx-text-fill: #cbd5e1; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 10.5 16 10.5 16; -fx-background-radius: 10; -fx-cursor: hand;"
-                    text="⚙️   Spare Parts" />
+            <Button fx:id="btnSpareParts" maxWidth="1.7976931348623157E308" onAction="#btnSparePartsOnAction" style="-fx-background-color: rgba(255, 255, 255, 0.03); -fx-text-fill: #cbd5e1; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 10.5 16 10.5 16; -fx-background-radius: 10; -fx-cursor: hand;" text="⚙️   Spare Parts" />
 
-            <Button fx:id="btnPartsAllocation" maxWidth="1.7976931348623157E308" onAction="#handleNavPartsAllocation"
-                    style="-fx-background-color: rgba(255, 255, 255, 0.03); -fx-text-fill: #cbd5e1; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 10.5 16 10.5 16; -fx-background-radius: 10; -fx-cursor: hand;"
-                    text="📦   Parts Allocation" />
+            <Button fx:id="btnPartsAllocation" maxWidth="1.7976931348623157E308" onAction="#btnPartsAllocationOnAction" style="-fx-background-color: rgba(255, 255, 255, 0.03); -fx-text-fill: #cbd5e1; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 10.5 16 10.5 16; -fx-background-radius: 10; -fx-cursor: hand;" text="📦   Parts Allocation" />
 
-            <Button fx:id="btnInvoices" maxWidth="1.7976931348623157E308" onAction="#handleNavInvoices"
-                    style="-fx-background-color: rgba(255, 255, 255, 0.03); -fx-text-fill: #cbd5e1; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 10.5 16 10.5 16; -fx-background-radius: 10; -fx-cursor: hand;"
-                    text="🧾   Invoices &amp; Payment" />
+            <Button fx:id="btnInvoices" maxWidth="1.7976931348623157E308" onAction="#btnInvoicesOnAction" style="-fx-background-color: rgba(255, 255, 255, 0.03); -fx-text-fill: #cbd5e1; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 10.5 16 10.5 16; -fx-background-radius: 10; -fx-cursor: hand;" text="🧾   Invoices &amp; Payment" />
 
-            <Button fx:id="btnHistory" maxWidth="1.7976931348623157E308" onAction="#handleNavHistory"
-                    style="-fx-background-color: rgba(255, 255, 255, 0.03); -fx-text-fill: #cbd5e1; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 10.5 16 10.5 16; -fx-background-radius: 10; -fx-cursor: hand;"
-                    text="📜   Repair History" />
+            <Button fx:id="btnHistory" maxWidth="1.7976931348623157E308" onAction="#btnHistoryOnAction" style="-fx-background-color: rgba(255, 255, 255, 0.03); -fx-text-fill: #cbd5e1; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 10.5 16 10.5 16; -fx-background-radius: 10; -fx-cursor: hand;" text="📜   Repair History" />
 
-            <Button fx:id="btnReports" maxWidth="1.7976931348623157E308" onAction="#handleNavReports"
-                    style="-fx-background-color: rgba(255, 255, 255, 0.03); -fx-text-fill: #cbd5e1; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 10.5 16 10.5 16; -fx-background-radius: 10; -fx-cursor: hand;"
-                    text="📈   Reports" />
+            <Button fx:id="btnReports" maxWidth="1.7976931348623157E308" onAction="#btnReportsOnAction" style="-fx-background-color: rgba(255, 255, 255, 0.03); -fx-text-fill: #cbd5e1; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; -fx-padding: 10.5 16 10.5 16; -fx-background-radius: 10; -fx-cursor: hand;" text="📈   Reports" />
 
             <Region VBox.vgrow="ALWAYS" />
 
@@ -93,9 +69,7 @@
                 </VBox.margin>
             </Separator>
 
-            <Button fx:id="btnLogout" maxWidth="1.7976931348623157E308" onAction="#handleLogout"
-                    style="-fx-background-color: linear-gradient(to right, #dc2626, #be123c); -fx-text-fill: #ffffff; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-padding: 11 16 11 16; -fx-background-radius: 10; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(225, 29, 72, 0.35), 10, 0, 0, 3);"
-                    text="🚪   Logout" />
+            <Button fx:id="btnLogout" maxWidth="1.7976931348623157E308" onAction="#btnLogoutOnAction" style="-fx-background-color: linear-gradient(to right, #dc2626, #be123c); -fx-text-fill: #ffffff; -fx-font-size: 13.5px; -fx-font-weight: bold; -fx-padding: 11 16 11 16; -fx-background-radius: 10; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(225, 29, 72, 0.35), 10, 0, 0, 3);" text="🚪   Logout" />
         </VBox>
     </left>
 
@@ -107,21 +81,16 @@
             </padding>
 
             <!-- TOP HEADER BANNER -->
-            <HBox alignment="CENTER_LEFT" spacing="14.0"
-                  style="-fx-background-color: #ffffff; -fx-background-radius: 16; -fx-border-color: #dbeafe; -fx-border-radius: 16; -fx-border-width: 1 1 1 5; -fx-border-left-color: #2563eb; -fx-padding: 14 22 14 22; -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.08), 14, 0, 0, 4);">
-                <Label style="-fx-background-color: linear-gradient(to bottom right, #2563eb, #0284c7); -fx-text-fill: #ffffff; -fx-font-size: 18px; -fx-font-weight: bold; -fx-background-radius: 12; -fx-padding: 9 11 9 11; -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.28), 8, 0, 0, 2);"
-                       text="👥" />
+            <HBox alignment="CENTER_LEFT" spacing="14.0" style="-fx-background-color: #ffffff; -fx-background-radius: 16; -fx-border-color: #dbeafe; -fx-border-radius: 16; -fx-border-width: 1 1 1 5; -fx-border-left-color: #2563eb; -fx-padding: 14 22 14 22; -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.08), 14, 0, 0, 4);">
+                <Label style="-fx-background-color: linear-gradient(to bottom right, #2563eb, #0284c7); -fx-text-fill: #ffffff; -fx-font-size: 18px; -fx-font-weight: bold; -fx-background-radius: 12; -fx-padding: 9 11 9 11; -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.28), 8, 0, 0, 2);" text="👥" />
                 <VBox spacing="2.0">
                     <Label style="-fx-font-size: 23px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="Customer Management" />
                     <Label style="-fx-font-size: 12.5px; -fx-text-fill: #64748b;" text="Register, update, search, and maintain ReTech customer profiles" />
                 </VBox>
                 <Region HBox.hgrow="ALWAYS" />
-                <HBox alignment="CENTER" spacing="8.0"
-                      style="-fx-background-color: linear-gradient(to right, #eff6ff, #e0f2fe); -fx-border-color: #93c5fd; -fx-border-radius: 20; -fx-background-radius: 20; -fx-padding: 6 16 6 16;">
+                <HBox alignment="CENTER" spacing="8.0" style="-fx-background-color: linear-gradient(to right, #eff6ff, #e0f2fe); -fx-border-color: #93c5fd; -fx-border-radius: 20; -fx-background-radius: 20; -fx-padding: 6 16 6 16;">
                     <Label style="-fx-text-fill: #0284c7; -fx-font-size: 12px;" text="👥" />
-                    <Label fx:id="lblTotalCustomers"
-                           style="-fx-text-fill: #1e3a8a; -fx-font-size: 12.5px; -fx-font-weight: bold;"
-                           text="Total Customers: 0" />
+                    <Label fx:id="lblTotalCustomers" style="-fx-text-fill: #1e3a8a; -fx-font-size: 12.5px; -fx-font-weight: bold;" text="Total Customers: 0" />
                 </HBox>
             </HBox>
 
@@ -129,8 +98,7 @@
             <HBox spacing="18.0" VBox.vgrow="ALWAYS">
 
                 <!-- LEFT PANEL: CUSTOMER INFORMATION FORM -->
-                <VBox minWidth="420.0" prefWidth="455.0" spacing="14.0"
-                      style="-fx-background-color: #ffffff; -fx-background-radius: 16; -fx-border-color: #e2e8f0; -fx-border-radius: 16; -fx-border-width: 4 1 1 1; -fx-border-top-color: #2563eb; -fx-padding: 18 20 18 20; -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.08), 14, 0, 0, 4);">
+                <VBox minWidth="420.0" prefWidth="455.0" spacing="14.0" style="-fx-background-color: #ffffff; -fx-background-radius: 16; -fx-border-color: #e2e8f0; -fx-border-radius: 16; -fx-border-width: 4 1 1 1; -fx-border-top-color: #2563eb; -fx-padding: 18 20 18 20; -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.08), 14, 0, 0, 4);">
 
                     <HBox alignment="CENTER_LEFT">
                         <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="Customer Information" />
@@ -155,62 +123,40 @@
 
                         <Label style="-fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #334155;" text="Customer ID *" GridPane.columnIndex="0" GridPane.rowIndex="0" />
                         <HBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
-                            <TextField fx:id="txtCustomerId" promptText="CUS-001" text="CUS-001"
-                                       style="-fx-background-color: #eff6ff; -fx-border-color: #0284c7; -fx-border-width: 1.5; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 10 7 10; -fx-font-weight: bold; -fx-text-fill: #0f172a;"
-                                       HBox.hgrow="ALWAYS" />
-                            <Button fx:id="btnAutoId" onAction="#handleAutoGenerateId"
-                                    style="-fx-background-color: #f8fafc; -fx-text-fill: #0f172a; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 7 12 7 12; -fx-cursor: hand;"
-                                    text="⚡ Auto" />
+                            <TextField fx:id="txtCustomerId" promptText="CUS-001" style="-fx-background-color: #eff6ff; -fx-border-color: #0284c7; -fx-border-width: 1.5; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 10 7 10; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="CUS-001" HBox.hgrow="ALWAYS" />
+                            <Button fx:id="btnAutoId" onAction="#btnAutoGenerateIdOnAction" style="-fx-background-color: #f8fafc; -fx-text-fill: #0f172a; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-weight: bold; -fx-font-size: 12px; -fx-padding: 7 12 7 12; -fx-cursor: hand;" text="⚡ Auto" />
                         </HBox>
 
                         <Label style="-fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #334155;" text="Full Name *" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                        <TextField fx:id="txtFullName" promptText="e.g. Kasun Perera"
-                                   style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 10 7 10; -fx-text-fill: #0f172a;"
-                                   GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtFullName" promptText="e.g. Kasun Perera" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 10 7 10; -fx-text-fill: #0f172a;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
                         <Label style="-fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #334155;" text="Email *" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                        <TextField fx:id="txtEmail" promptText="kasun@example.com"
-                                   style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 10 7 10; -fx-text-fill: #0f172a;"
-                                   GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <TextField fx:id="txtEmail" promptText="kasun@example.com" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 10 7 10; -fx-text-fill: #0f172a;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
                         <Label style="-fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #334155;" text="Phone No *" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                        <TextField fx:id="txtPhoneNo" promptText="0771234567"
-                                   style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 10 7 10; -fx-text-fill: #0f172a;"
-                                   GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                        <TextField fx:id="txtPhoneNo" promptText="0771234567" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 10 7 10; -fx-text-fill: #0f172a;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
                         <Label style="-fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #334155;" text="Address *" GridPane.columnIndex="0" GridPane.rowIndex="4" />
-                        <TextArea fx:id="txtAddress" prefHeight="110.0" promptText="No. 12, Galle Road, Colombo"
-                                  style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-size: 12px; -fx-text-fill: #0f172a;"
-                                  wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                        <TextArea fx:id="txtAddress" prefHeight="110.0" promptText="No. 12, Galle Road, Colombo" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-size: 12px; -fx-text-fill: #0f172a;" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4" />
                     </GridPane>
 
                     <Region VBox.vgrow="ALWAYS" />
 
                     <!-- ACTION BUTTONS (2x2 GRID MATCHING SCREENSHOT) -->
-                    <VBox spacing="10.0"
-                          style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 12;">
+                    <VBox spacing="10.0" style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 12;">
                         <HBox spacing="10.0">
-                            <Button fx:id="btnAddCustomer" maxWidth="1.7976931348623157E308" onAction="#handleAddCustomer"
-                                    style="-fx-background-color: linear-gradient(to right, #059669, #10b981); -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-padding: 10 12 10 12; -fx-background-radius: 9; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(16, 185, 129, 0.28), 8, 0, 0, 2);"
-                                    text="+  Add Customer" HBox.hgrow="ALWAYS" />
-                            <Button fx:id="btnUpdate" maxWidth="1.7976931348623157E308" onAction="#handleUpdateCustomer"
-                                    style="-fx-background-color: linear-gradient(to right, #0284c7, #2563eb); -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-padding: 10 12 10 12; -fx-background-radius: 9; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.28), 8, 0, 0, 2);"
-                                    text="✎  Update" HBox.hgrow="ALWAYS" />
+                            <Button fx:id="btnAddCustomer" maxWidth="1.7976931348623157E308" onAction="#btnAddCustomerOnAction" style="-fx-background-color: linear-gradient(to right, #059669, #10b981); -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-padding: 10 12 10 12; -fx-background-radius: 9; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(16, 185, 129, 0.28), 8, 0, 0, 2);" text="+  Add Customer" HBox.hgrow="ALWAYS" />
+                            <Button fx:id="btnUpdate" maxWidth="1.7976931348623157E308" onAction="#btnUpdateCustomerOnAcation" style="-fx-background-color: linear-gradient(to right, #0284c7, #2563eb); -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-padding: 10 12 10 12; -fx-background-radius: 9; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.28), 8, 0, 0, 2);" text="0" HBox.hgrow="ALWAYS" />
                         </HBox>
                         <HBox spacing="10.0">
-                            <Button fx:id="btnDelete" maxWidth="1.7976931348623157E308" onAction="#handleDeleteCustomer"
-                                    style="-fx-background-color: linear-gradient(to right, #ef4444, #be123c); -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-padding: 10 12 10 12; -fx-background-radius: 9; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(190, 18, 60, 0.24), 8, 0, 0, 2);"
-                                    text="🗑  Delete" HBox.hgrow="ALWAYS" />
-                            <Button fx:id="btnClearForm" maxWidth="1.7976931348623157E308" onAction="#handleClearForm"
-                                    style="-fx-background-color: #ffffff; -fx-border-color: #cbd5e1; -fx-border-radius: 9; -fx-background-radius: 9; -fx-text-fill: #334155; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-padding: 10 12 10 12; -fx-cursor: hand;"
-                                    text="↺  Clear Form" HBox.hgrow="ALWAYS" />
+                            <Button fx:id="btnDelete" maxWidth="1.7976931348623157E308" onAction="#btnDeleteCustomerOnAction" style="-fx-background-color: linear-gradient(to right, #ef4444, #be123c); -fx-text-fill: #ffffff; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-padding: 10 12 10 12; -fx-background-radius: 9; -fx-cursor: hand; -fx-effect: dropshadow(three-pass-box, rgba(190, 18, 60, 0.24), 8, 0, 0, 2);" text="🗑  Delete" HBox.hgrow="ALWAYS" />
+                            <Button fx:id="btnClearForm" maxWidth="1.7976931348623157E308" onAction="#btnClearFormOnAction" style="-fx-background-color: #FFC107; -fx-border-color: #cbd5e1; -fx-border-radius: 9; -fx-background-radius: 9; -fx-text-fill: #334155; -fx-font-weight: bold; -fx-font-size: 12.5px; -fx-padding: 10 12 10 12; -fx-cursor: hand;" text="↺  Clear Form" HBox.hgrow="ALWAYS" />
                         </HBox>
                     </VBox>
                 </VBox>
 
                 <!-- RIGHT PANEL: REGISTERED CUSTOMERS TABLE -->
-                <VBox spacing="12.0" HBox.hgrow="ALWAYS"
-                      style="-fx-background-color: #ffffff; -fx-background-radius: 16; -fx-border-color: #e2e8f0; -fx-border-radius: 16; -fx-border-width: 4 1 1 1; -fx-border-top-color: #0284c7; -fx-padding: 18 20 18 20; -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.08), 14, 0, 0, 4);">
+                <VBox spacing="12.0" style="-fx-background-color: #ffffff; -fx-background-radius: 16; -fx-border-color: #e2e8f0; -fx-border-radius: 16; -fx-border-width: 4 1 1 1; -fx-border-top-color: #0284c7; -fx-padding: 18 20 18 20; -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.08), 14, 0, 0, 4);" HBox.hgrow="ALWAYS">
 
                     <HBox alignment="CENTER_LEFT" spacing="12.0">
                         <VBox spacing="2.0">
@@ -218,13 +164,10 @@
                             <Label style="-fx-font-size: 12px; -fx-text-fill: #64748b;" text="Click any row to edit or delete customer details" />
                         </VBox>
                         <Region HBox.hgrow="ALWAYS" />
-                        <TextField fx:id="txtSearch" prefWidth="265.0" promptText="🔍  Search by ID, name, or phone..."
-                                   style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 12 7 12; -fx-font-size: 12px; -fx-text-fill: #0f172a;" />
+                        <TextField fx:id="txtSearch" prefWidth="265.0" promptText="🔍  Search by ID, name, or phone..." style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 7 12 7 12; -fx-font-size: 12px; -fx-text-fill: #0f172a;" />
                     </HBox>
 
-                    <TableView fx:id="tblCustomers"
-                               style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 10; -fx-background-radius: 10;"
-                               VBox.vgrow="ALWAYS">
+                    <TableView fx:id="tblCustomers" style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 10; -fx-background-radius: 10;" VBox.vgrow="ALWAYS">
                         <columns>
                             <TableColumn fx:id="colCustomerId" minWidth="95.0" prefWidth="115.0" text="Customer ID" />
                             <TableColumn fx:id="colFullName" minWidth="140.0" prefWidth="180.0" text="Full Name" />
