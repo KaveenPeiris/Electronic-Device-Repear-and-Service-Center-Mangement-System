@@ -98,11 +98,16 @@ public class CustomerController {
 
     @FXML
     void btnAddCustomerOnAction(ActionEvent event) {
+        String name = txtFullName.getText();
+        String email =txtEmail.getText();
+        String phoneno = txtPhoneNo.getText();
+        String  address = txtAddress.getText();
 
     }
 
     @FXML
     void btnAutoGenerateIdOnAction(ActionEvent event) {
+
 
     }
 
