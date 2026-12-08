@@ -101,5 +101,13 @@ public class CustomerRepository {
 
     }
 
+    public boolean isCustomerExists(String id){
+        Session session1 =HibernateUtil.getSession();
+
+        CustomerEntity customer1 = session1.find(CustomerEntity.class,id);
+
+        return customer1 != null;
+    }
+
 
 }
