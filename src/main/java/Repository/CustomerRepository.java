@@ -64,6 +64,15 @@ public class CustomerRepository {
         return session1.createQuery(HQL, Long.class).uniqueResult();
     }
 
+    public CustomerEntity updateCustomerData(String id){
+        Session session1 = HibernateUtil.getSession();
+
+        String HQL = "FROM CustomerEntity WHERE id= :id";
+
+        return session1.createQuery(HQL,CustomerEntity.class)
+                .setParameter("id",id)
+                .uniqueResult();
+    }
 
 
 }
