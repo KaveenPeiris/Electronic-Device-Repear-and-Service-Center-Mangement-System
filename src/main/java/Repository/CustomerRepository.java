@@ -109,5 +109,18 @@ public class CustomerRepository {
         return customer1 != null;
     }
 
+    public boolean deleteCustomer(String id){
+        Session session1 = HibernateUtil.getSession();
 
+        Transaction transaction = session1.beginTransaction();
+
+        String HQL = "DELETE FROM CustomerEntity WHERE id = :id";
+
+        int row = session1.createMutationQuery(HQL)
+                .setParameter("id",id)
+                .executeUpdate();
+        transaction.commit();
+
+        return row>0;
+    }
 }
