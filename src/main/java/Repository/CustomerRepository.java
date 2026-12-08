@@ -6,6 +6,8 @@ import Util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
+import java.util.List;
+
 public class CustomerRepository {
 
     CustomerEntity customer = new CustomerEntity();
@@ -45,6 +47,14 @@ public class CustomerRepository {
         }
         int number = Integer.parseInt(lastId.substring(1));
         return String.format("C%03d",number+1);
+    }
+    public List<CustomerEntity> getAllCustomer(){
+        Session session1 = HibernateUtil.getSession();
+
+        String HQL = "FROM CustomerEntity c";
+
+
+        return session1.createQuery(HQL,Long.class).uniqueResult();
     }
 
 
