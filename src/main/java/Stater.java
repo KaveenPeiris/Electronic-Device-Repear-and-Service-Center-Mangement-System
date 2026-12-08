@@ -12,6 +12,6 @@ public class Stater extends Application {
     public void start(Stage stage) throws Exception {
         SceneManager.setStage(stage);
 
-        SceneManager.switchPage();
+        SceneManager.switchPage("/View/loginpage.fxml");
     }
 }
