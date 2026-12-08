@@ -26,4 +26,26 @@ public class CustomerRepository {
 
         return true;
     }
+    public String genarateId(){
+
+        Session session1 = HibernateUtil.getSession();
+
+        String lastId = session1.createQuery(
+                "SELECT c.id FROM CustomerEntity c ORDER BY c.id DESC",
+                String.class
+        )
+                .setMaxResults(1)
+                .uniqueResult();
+
+        if (lastId == null){
+            return "C001";
+        }
+        if (!lastId.matches("C\\d+")){
+            throw new IllegalStateException("Invalide Customer ! The Customer was Not At the Database: "+lastId);
+        }
+        int number = Integer.parseInt(lastId.substring(1));
+        return String.format("C%03d",number+1);
+    }
+
+
 }
