@@ -5,6 +5,7 @@ import Model.entity.CustomerEntity;
 import Util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.annotations.processing.HQL;
 
 import java.util.List;
 
@@ -72,6 +73,32 @@ public class CustomerRepository {
         return session1.createQuery(HQL,CustomerEntity.class)
                 .setParameter("id",id)
                 .uniqueResult();
+    }
+    public boolean updateCustomer(String id, String name , String email,String phoneno,String address){
+        Session session1 = HibernateUtil.getSession();
+
+        Transaction transaction = session1.beginTransaction();
+
+        String HAL = "UPDATE CustomerEntity SET" +
+                "name = :name,"+
+                "email = :email" +
+                "phoneno = :phoneno"+
+                "address = address"+
+                "WHERE id = :id";
+
+        int row = session1.createMutationQuery(HQL)
+                .setParameter("id",id)
+                .setParameter("name",name)
+                .setParameter("email",email)
+                .setParameter("phoneno",phoneno)
+                .setParameter("address",address)
+                .executeUpdate();
+
+        transaction.commit();
+
+        return row > 0;
+
+
     }
 
 
