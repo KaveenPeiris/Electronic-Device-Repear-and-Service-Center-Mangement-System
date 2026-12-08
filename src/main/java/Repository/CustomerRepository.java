@@ -56,6 +56,14 @@ public class CustomerRepository {
 
         return session1.createQuery(HQL,Long.class).uniqueResult();
     }
+    public Long customerCount(){
+        Session session1 = HibernateUtil.getSession();
+
+        String HQL ="SELECT COUNT(c) FROM CustomerEntity c";
+
+        return session1.createQuery(HQL, Long.class).uniqueResult();
+    }
+
 
 
 }
