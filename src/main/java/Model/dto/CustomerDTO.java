@@ -1,40 +1,37 @@
 package Model.dto;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-@Entity
+
 @Table(name = "customer")
 public class CustomerDTO {
 
-    private String customername;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private String id;
+    private String name;
     private String email;
-    private String phoneno;
+    private String contact;
     private String address;
 
-
-    public CustomerDTO() {
-
+    public String getId() {
+        return id;
     }
 
-    public CustomerDTO(String customername) {
-        this.customername = customername;
+    public void setId(String id) {
+        this.id = id;
     }
 
-    public CustomerDTO(String customername, String email, String phoneno, String address) {
-        this.customername = customername;
-        this.email = email;
-        this.phoneno = phoneno;
-        this.address = address;
+    public String getName() {
+        return name;
     }
 
-
-    public String getCustomername() {
-        return customername;
-    }
-
-    public void setCustomername(String customername) {
-        this.customername = customername;
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getEmail() {
@@ -45,12 +42,12 @@ public class CustomerDTO {
         this.email = email;
     }
 
-    public String getPhoneno() {
-        return phoneno;
+    public String getContact() {
+        return contact;
     }
 
-    public void setPhoneno(String phoneno) {
-        this.phoneno = phoneno;
+    public void setContact(String contact) {
+        this.contact = contact;
     }
 
     public String getAddress() {
@@ -61,14 +58,24 @@ public class CustomerDTO {
         this.address = address;
     }
 
-
     @Override
     public String toString() {
-        return "CustomerDTO{" +
-                "customername='" + customername + '\'' +
+        return "CustomerEntity{" +
+                "id='" + id + '\'' +
+                ", name='" + name + '\'' +
                 ", email='" + email + '\'' +
-                ", phoneno='" + phoneno + '\'' +
+                ", contact='" + contact + '\'' +
                 ", address='" + address + '\'' +
                 '}';
+    }
+
+    public CustomerDTO(String id, String name, String email, String contactno, String adress) {
+        this.id = id;
+        this.name = name;
+        this.address = adress;
+        this.email = email;
+        this.contact = contactno;
+
+
     }
 }
