@@ -5,147 +5,170 @@ import Model.entity.CustomerEntity;
 import Util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
-import org.hibernate.annotations.processing.HQL;
 
+import java.util.Collections;
 import java.util.List;
 
 public class CustomerRepository {
 
-    CustomerEntity customer = new CustomerEntity();
-
-    public boolean addCustomer(CustomerDTO customerDTO){
-        Session session1 = HibernateUtil.getSession();
-
-        Transaction transaction = session1.beginTransaction();
-
-        customer.setId(customer.getId());
-        customer.setName(customer.getName());
-        customer.setEmail(customer.getEmail());
-        customer.setContact(customerDTO.getContact());
-        customer.setAddress(customer.getAddress());
-
-        session1.persist(customer);
-        transaction.commit();
-
-        return true;
-    }
-    public String genarateId(){
-
-        Session session1 = HibernateUtil.getSession();
-
-        String lastId = session1.createQuery(
-                "SELECT c.id FROM CustomerEntity c ORDER BY c.id DESC",
-                String.class
-        )
-                .setMaxResults(1)
-                .uniqueResult();
-
-        if (lastId == null){
-            return "C001";
+    public boolean addCustomer(CustomerDTO customerDTO) {
+        if (customerDTO == null) {
+            return false;
         }
-        if (!lastId.matches("C\\d+")){
-            throw new IllegalStateException("Invalide Customer ! The Customer was Not At the Database: "+lastId);
+
+        Transaction transaction = null;
+        try (Session session = HibernateUtil.getSession()) {
+            transaction = session.beginTransaction();
+
+            CustomerEntity customer = new CustomerEntity();
+            customer.setId(customerDTO.getId());
+            customer.setName(customerDTO.getName());
+            customer.setEmail(customerDTO.getEmail());
+            customer.setContact(customerDTO.getContact());
+            customer.setAddress(customerDTO.getAddress());
+
+            session.persist(customer);
+            transaction.commit();
+            return true;
+        } catch (Exception e) {
+            if (transaction != null && transaction.getStatus().canRollback()) {
+                transaction.rollback();
+            }
+            e.printStackTrace();
+            return false;
         }
-        int number = Integer.parseInt(lastId.substring(1));
-        return String.format("C%03d",number+1);
-    }
-    public List<CustomerEntity> getAllCustomer(){
-        Session session1 = HibernateUtil.getSession();
-
-        String HQL = "FROM CustomerEntity c";
-
-
-        return session1.createQuery(HQL,Long.class).uniqueResult();
-    }
-    public Long customerCount(){
-        Session session1 = HibernateUtil.getSession();
-
-        String HQL ="SELECT COUNT(c) FROM CustomerEntity c";
-
-        return session1.createQuery(HQL, Long.class).uniqueResult();
     }
 
-    public CustomerEntity updateCustomerData(String id){
-        Session session1 = HibernateUtil.getSession();
+    public String genarateId() {
+        try (Session session = HibernateUtil.getSession()) {
+            String lastId = session.createQuery(
+                            "SELECT c.id FROM CustomerEntity c ORDER BY c.id DESC",
+                            String.class
+                    )
+                    .setMaxResults(1)
+                    .uniqueResult();
 
-        String HQL = "FROM CustomerEntity WHERE id= :id";
-
-        return session1.createQuery(HQL,CustomerEntity.class)
-                .setParameter("id",id)
-                .uniqueResult();
-    }
-    public boolean updateCustomer(String id, String name , String email,String phoneno,String address){
-        Session session1 = HibernateUtil.getSession();
-
-        Transaction transaction = session1.beginTransaction();
-
-        String HAL = "UPDATE CustomerEntity SET" +
-                "name = :name,"+
-                "email = :email" +
-                "phoneno = :phoneno"+
-                "address = address"+
-                "WHERE id = :id";
-
-        int row = session1.createMutationQuery(HQL)
-                .setParameter("id",id)
-                .setParameter("name",name)
-                .setParameter("email",email)
-                .setParameter("phoneno",phoneno)
-                .setParameter("address",address)
-                .executeUpdate();
-
-        transaction.commit();
-
-        return row > 0;
-
-
+            if (lastId == null) {
+                return "C001";
+            }
+            if (!lastId.matches("C\\d+")) {
+                throw new IllegalStateException("Invalid Customer ID in database: " + lastId);
+            }
+            int number = Integer.parseInt(lastId.substring(1));
+            return String.format("C%03d", number + 1);
+        }
     }
 
-    public boolean isCustomerExists(String id){
-        Session session1 =HibernateUtil.getSession();
-
-        CustomerEntity customer1 = session1.find(CustomerEntity.class,id);
-
-        return customer1 != null;
+    public List<CustomerEntity> getAllCustomer() {
+        try (Session session = HibernateUtil.getSession()) {
+            return session.createQuery("FROM CustomerEntity c", CustomerEntity.class)
+                    .getResultList();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Collections.emptyList();
+        }
     }
 
-    public boolean deleteCustomer(String id){
-        Session session1 = HibernateUtil.getSession();
-
-        Transaction transaction = session1.beginTransaction();
-
-        String HQL = "DELETE FROM CustomerEntity WHERE id = :id";
-
-        int row = session1.createMutationQuery(HQL)
-                .setParameter("id",id)
-                .executeUpdate();
-        transaction.commit();
-
-        return row>0;
+    public Long customerCount() {
+        try (Session session = HibernateUtil.getSession()) {
+            Long count = session.createQuery("SELECT COUNT(c) FROM CustomerEntity c", Long.class)
+                    .uniqueResult();
+            return count != null ? count : 0L;
+        }
     }
 
-    public CustomerEntity getDeleteCustomerDetails(String id){
-        Session session1 HibernateUtil.getSession();
-
-        String HQL = "FROM CustomerEntity WHERE id = :id";
-
-        return session1.createQuery(HQL, CustomerEntity.class)
-                .setParameter("id",id)
-                .uniqueResult();
-
-
-    }
-    public List<CustomerEntity>search(String serchText){
-        Session session1 = HibernateUtil.getSession();
-
-        return session1.createQuery("FROM CustomerEntity c WHERE"+
-                "CAST(c.id AS string) LIKE :serch OR"+
-                "LOWER(c.name)LIKE :serch OR"+
-                "LOWER(c.emil)LIKE :serch OR"+
-                "CAST(c.phoneno AS string) LIKE :search OR"+
-                "LOWER(C.address)LIKE :serch",CustomerEntity.class)
-                .setParameter("search","%"+serchText.toLowerCase()+"%")
-                .getResultList();
+    public CustomerEntity updateCustomerData(String id) {
+        try (Session session = HibernateUtil.getSession()) {
+            return session.createQuery("FROM CustomerEntity c WHERE c.id = :id", CustomerEntity.class)
+                    .setParameter("id", id)
+                    .uniqueResult();
+        }
     }
 
+    public boolean updateCustomer(String id, String name, String email, String contact, String address) {
+        Transaction transaction = null;
+        try (Session session = HibernateUtil.getSession()) {
+            transaction = session.beginTransaction();
+
+            String hql = "UPDATE CustomerEntity c SET " +
+                    "c.name = :name, " +
+                    "c.email = :email, " +
+                    "c.contact = :contact, " +
+                    "c.address = :address " +
+                    "WHERE c.id = :id";
+
+            int rows = session.createMutationQuery(hql)
+                    .setParameter("id", id)
+                    .setParameter("name", name)
+                    .setParameter("email", email)
+                    .setParameter("contact", contact)
+                    .setParameter("address", address)
+                    .executeUpdate();
+
+            transaction.commit();
+            return rows > 0;
+        } catch (Exception e) {
+            if (transaction != null && transaction.getStatus().canRollback()) {
+                transaction.rollback();
+            }
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public boolean isCustomerExists(String id) {
+        try (Session session = HibernateUtil.getSession()) {
+            CustomerEntity customer = session.find(CustomerEntity.class, id);
+            return customer != null;
+        }
+    }
+
+    public boolean deleteCustomer(String id) {
+        Transaction transaction = null;
+        try (Session session = HibernateUtil.getSession()) {
+            transaction = session.beginTransaction();
+
+            String hql = "DELETE FROM CustomerEntity c WHERE c.id = :id";
+            int rows = session.createMutationQuery(hql)
+                    .setParameter("id", id)
+                    .executeUpdate();
+
+            transaction.commit();
+            return rows > 0;
+        } catch (Exception e) {
+            if (transaction != null && transaction.getStatus().canRollback()) {
+                transaction.rollback();
+            }
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public CustomerEntity getDeleteCustomerDetails(String id) {
+        try (Session session = HibernateUtil.getSession()) {
+            return session.createQuery("FROM CustomerEntity c WHERE c.id = :id", CustomerEntity.class)
+                    .setParameter("id", id)
+                    .uniqueResult();
+        }
+    }
+
+    public List<CustomerEntity> search(String searchText) {
+        String pattern = "%" + (searchText == null ? "" : searchText.trim().toLowerCase()) + "%";
+        try (Session session = HibernateUtil.getSession()) {
+            return session.createQuery(
+                            "FROM CustomerEntity c WHERE " +
+                                    "LOWER(c.id) LIKE :search OR " +
+                                    "LOWER(c.name) LIKE :search OR " +
+                                    "LOWER(c.email) LIKE :search OR " +
+                                    "LOWER(c.contact) LIKE :search OR " +
+                                    "LOWER(c.address) LIKE :search",
+                            CustomerEntity.class
+                    )
+                    .setParameter("search", pattern)
+                    .getResultList();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Collections.emptyList();
+        }
+    }
 }

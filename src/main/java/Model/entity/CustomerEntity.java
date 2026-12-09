@@ -72,9 +72,9 @@ public class CustomerEntity {
     public CustomerEntity(){
     this.id = id;
     this.name =name;
-    this.address = adress;
+    this.address = address;
     this.email = email;
-    this.contact = contactno;
+    this.contact = contact;
 
 
 
