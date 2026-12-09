@@ -69,7 +69,7 @@ public class CustomerEntity {
                 '}';
     }
 
-    public CustomerEntity(String id, String name, String email, String contactno, String adress){
+    public CustomerEntity(){
     this.id = id;
     this.name =name;
     this.address = adress;
