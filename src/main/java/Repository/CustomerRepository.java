@@ -135,5 +135,17 @@ public class CustomerRepository {
 
 
     }
+    public List<CustomerEntity>search(String serchText){
+        Session session1 = HibernateUtil.getSession();
+
+        return session1.createQuery("FROM CustomerEntity c WHERE"+
+                "CAST(c.id AS string) LIKE :serch OR"+
+                "LOWER(c.name)LIKE :serch OR"+
+                "LOWER(c.emil)LIKE :serch OR"+
+                "CAST(c.phoneno AS string) LIKE :search OR"+
+                "LOWER(C.address)LIKE :serch",CustomerEntity.class)
+                .setParameter("search","%"+serchText.toLowerCase()+"%")
+                .getResultList();
+    }
 
 }
