@@ -123,4 +123,17 @@ public class CustomerRepository {
 
         return row>0;
     }
+
+    public CustomerEntity getDeleteCustomerDetails(String id){
+        Session session1 HibernateUtil.getSession();
+
+        String HQL = "FROM CustomerEntity WHERE id = :id";
+
+        return session1.createQuery(HQL, CustomerEntity.class)
+                .setParameter("id",id)
+                .uniqueResult();
+
+
+    }
+
 }
