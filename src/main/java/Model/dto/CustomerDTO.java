@@ -1,22 +1,23 @@
 package Model.dto;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-
-
-@Table(name = "customer")
 public class CustomerDTO {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private String id;
     private String name;
     private String email;
     private String contact;
     private String address;
+
+    public CustomerDTO() {
+    }
+
+    public CustomerDTO(String id, String name, String email, String contact, String address) {
+        this.id = id;
+        this.name = name;
+        this.email = email;
+        this.contact = contact;
+        this.address = address;
+    }
 
     public String getId() {
         return id;
@@ -60,22 +61,12 @@ public class CustomerDTO {
 
     @Override
     public String toString() {
-        return "CustomerEntity{" +
+        return "CustomerDTO{" +
                 "id='" + id + '\'' +
                 ", name='" + name + '\'' +
                 ", email='" + email + '\'' +
                 ", contact='" + contact + '\'' +
                 ", address='" + address + '\'' +
                 '}';
-    }
-
-    public CustomerDTO(String id, String name, String email, String contactno, String adress) {
-        this.id = id;
-        this.name = name;
-        this.address = adress;
-        this.email = email;
-        this.contact = contactno;
-
-
     }
 }
