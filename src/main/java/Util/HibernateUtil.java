@@ -8,14 +8,25 @@ import org.hibernate.cfg.Configuration;
 
 public class HibernateUtil {
 
-    public static Session getSession(){
-        Configuration configuration = new Configuration().configure();
-        configuration
-                .addAnnotatedClass(UserEntity.class)
-                .addAnnotatedClass(CustomerEntity.class)
-                .buildSessionFactory();
-        SessionFactory sessionFactory = configuration.buildSessionFactory();
+    private static final SessionFactory sessionFactory = buildSessionFactory();
 
-        return sessionFactory.openSession();
+    private static SessionFactory buildSessionFactory() {
+        try {
+            Configuration configuration = new Configuration().configure("/hibernate.cfg.xml");
+            configuration.addAnnotatedClass(UserEntity.class);
+            configuration.addAnnotatedClass(CustomerEntity.class);
+            return configuration.buildSessionFactory();
+        } catch (Throwable ex) {
+            System.err.println("SessionFactory creation failed: " + ex);
+            throw new ExceptionInInitializerError(ex);
+        }
+    }
+
+    public static SessionFactory getSessionFactory() {
+        return sessionFactory;
+    }
+
+    public static Session getSession() {
+        return getSessionFactory().openSession();
     }
 }
