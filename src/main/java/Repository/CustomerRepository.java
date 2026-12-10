@@ -144,7 +144,7 @@ public class CustomerRepository {
         }
     }
 
-    public CustomerEntity getDeleteCustomerDetails(String id) {
+    public static CustomerEntity getDeleteCustomerDetails(String id) {
         try (Session session = HibernateUtil.getSession()) {
             return session.createQuery("FROM CustomerEntity c WHERE c.id = :id", CustomerEntity.class)
                     .setParameter("id", id)
