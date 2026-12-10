@@ -1,8 +1,6 @@
 package Model.entity;
 
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -11,12 +9,22 @@ import jakarta.persistence.Table;
 public class CustomerEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private String id;
     private String name;
     private String email;
     private String contact;
     private String address;
+
+    public CustomerEntity() {
+    }
+
+    public CustomerEntity(String id, String name, String email, String contact, String address) {
+        this.id = id;
+        this.name = name;
+        this.email = email;
+        this.contact = contact;
+        this.address = address;
+    }
 
     public String getId() {
         return id;
@@ -68,15 +76,4 @@ public class CustomerEntity {
                 ", address='" + address + '\'' +
                 '}';
     }
-
-    public CustomerEntity(){
-    this.id = id;
-    this.name =name;
-    this.address = address;
-    this.email = email;
-    this.contact = contact;
-
-
-
-}
 }
