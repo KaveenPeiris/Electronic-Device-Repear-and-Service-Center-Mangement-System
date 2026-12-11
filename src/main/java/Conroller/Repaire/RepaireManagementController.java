@@ -8,8 +8,9 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import scene.SceneManager;
 
-public class RepaireManagementController{
+public class RepaireManagementController {
 
     @FXML
     private Button btnAddAllocation;
@@ -119,52 +120,52 @@ public class RepaireManagementController{
 
     @FXML
     void handleLogout(ActionEvent event) {
-
+        SceneManager.switchPage("/View/loginpage.fxml");
     }
 
     @FXML
     void handleNavCustomers(ActionEvent event) {
-
+        SceneManager.switchPage("/View/customermanagemet.fxml");
     }
 
     @FXML
     void handleNavDashboard(ActionEvent event) {
-
+        SceneManager.switchPage("/View/dashboard.fxml");
     }
 
     @FXML
     void handleNavDeviceIntake(ActionEvent event) {
-
+        SceneManager.switchPage("/View/deviceIntake.fxml");
     }
 
     @FXML
     void handleNavHistory(ActionEvent event) {
-
+        SceneManager.switchPage("/View/repairehistory.fxml");
     }
 
     @FXML
     void handleNavInvoices(ActionEvent event) {
-
+        SceneManager.switchPage("/View/inoviceandpayament.fxml");
     }
 
     @FXML
     void handleNavPartsAllocation(ActionEvent event) {
-
+        SceneManager.switchPage("/View/partsallocation.fxml");
     }
 
     @FXML
     void handleNavRepairMgmt(ActionEvent event) {
-
+        SceneManager.switchPage("/View/repairemagement.fxml");
     }
 
     @FXML
     void handleNavReports(ActionEvent event) {
-
+        SceneManager.switchPage("/View/report.fxml");
     }
 
     @FXML
     void handleNavSpareParts(ActionEvent event) {
-
+        SceneManager.switchPage("/View/spereparts.fxml");
     }
 
     @FXML
@@ -183,5 +184,11 @@ public class RepaireManagementController{
     }
 
     public void handleCancelRepair(ActionEvent actionEvent) {
+    }
+
+    public void handleUpdateRepair(ActionEvent actionEvent) {
+    }
+
+    public void handleClearSelection(ActionEvent actionEvent) {
     }
 }
