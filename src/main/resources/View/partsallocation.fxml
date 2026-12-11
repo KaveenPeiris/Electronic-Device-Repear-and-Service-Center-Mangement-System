@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="860.0" prefWidth="1440.0" style="-fx-background-color: linear-gradient(to bottom right, #e0e7ff 0%, #f8fafc 45%, #e0f2fe 100%); -fx-font-family: 'Segoe UI', 'Inter', 'Roboto', sans-serif;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="View.RepairPartsAllocation">
+<BorderPane prefHeight="860.0" prefWidth="1440.0" style="-fx-background-color: linear-gradient(to bottom right, #e0e7ff 0%, #f8fafc 45%, #e0f2fe 100%); -fx-font-family: 'Segoe UI', 'Inter', 'Roboto', sans-serif;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Conroller.Parts.PartsAllocationController">
 
     <!-- LEFT DARK NAVIGATION SIDEBAR -->
     <left>
