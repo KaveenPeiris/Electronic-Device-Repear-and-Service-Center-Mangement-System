@@ -140,4 +140,11 @@ public class DeviceIntakeRepository {
             return false;
         }
     }
+    public boolean isDeviceIntake(String repairId){
+        try (Session session1 = HibernateUtil.getSession()){
+            DeviceIntakeEntity entity = session1.find(DeviceIntakeEntity.class ,repairId);
+            return entity !=null;
+
+        }
+    }
 }
