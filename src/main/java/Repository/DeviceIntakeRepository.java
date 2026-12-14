@@ -42,5 +42,24 @@ public class DeviceIntakeRepository {
             return false;
         }
     }
+public String genareteId(){
+        try (Session session1 = HibernateUtil.getSession()){
+            String lastId = session1.createQuery(
+                    "SELECT d.repairId FROM DeviceIntakeEntity d ORDER BY d.repairId DESC",
+                    String.class
+            )
+                    .setMaxResults(1)
+                    .uniqueResult();
+            if (lastId == null){
+                return "R001";
 
+            }
+            if (!lastId.matches("R\\d+")){
+                throw new IllegalStateException("Invalid Repair Id in the database :" + lastId);
+
+               int number = Integer.parseInt(lastId.substring(1));
+                return String.format("R%03d",number +1);
+            }
+        }
+}
 }
