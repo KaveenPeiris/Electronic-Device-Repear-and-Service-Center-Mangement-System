@@ -15,6 +15,10 @@ public class DeviceIntakeDTO {
     private double estLKR;
     private String reportFalt;
 
+    public DeviceIntakeDTO(String repairId, String customerId, String deviceType, String brand, String model, String serialNumber, LocalDate revciveDate, LocalDate estDate, String technician, double estLKR, String reportFalt) {
+
+    }
+
     public String getRepairId() {
         return repairId;
     }

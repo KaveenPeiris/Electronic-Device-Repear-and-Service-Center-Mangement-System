@@ -43,6 +43,9 @@ public class DeviceIntakeEntity {
         this.reportFalt = reportFalt;
     }
 
+    public DeviceIntakeEntity() {
+
+    }
 
 
     public String getRepairId() {
