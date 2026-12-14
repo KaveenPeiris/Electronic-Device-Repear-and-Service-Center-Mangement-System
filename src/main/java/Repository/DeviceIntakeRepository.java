@@ -7,6 +7,7 @@ import org.hibernate.Hibernate;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
+import java.time.LocalDate;
 import java.util.Collections;
 import java.util.List;
 
@@ -93,6 +94,50 @@ public class DeviceIntakeRepository {
                     .setParameter("repairId",repairId)
                     .uniqueResult();
 
+        }
+    }
+    public boolean updateDeviceIntake(String repairId, String customerId, String deviceType, String brand,
+                                      String model , String serialNumber, LocalDate revciveDate,LocalDate estDate,
+                                      String technician,double estLKR , String reportFalt){
+        Transaction transaction = null;
+        try (Session session1 = HibernateUtil.getSession()){
+            transaction = session1.beginTransaction();
+
+            String hql = "UPDATE DeviceIntakeEntity d SET"+
+                    "d.customerId = :customerId, "+
+                    "d.deviceType = :deviceType, "+
+                    "d.brand = :brand,"+
+                    "d.model = :model,"+
+                    "d.serialNumber = :serialNumber,"+
+                    "d.revciveDate  = :revciveDate ,"+
+                    "d.estDate = :estDate,"+
+                    "d.Technician = :Technician,"+
+                    "d.estLKR = :estLKR,"+
+                    "d.reportFalt = reportFalt,"+
+                    "WHERE d.repairId  = :repairId";
+
+            int rows = session1.createMutationQuery(hql)
+                    .setParameter("repairId",repairId)
+                    .setParameter("customerId",customerId)
+                    .setParameter("deviceType",deviceType)
+                    .setParameter("brand",brand)
+                    .setParameter("model",model)
+                    .setParameter("serialNumber",serialNumber)
+                    .setParameter("revciveDate",revciveDate)
+                    .setParameter("estDate",estDate)
+                    .setParameter("technician",technician)
+                    .setParameter("estLKR",estLKR)
+                    .setParameter("reportFalt",reportFalt)
+                    .executeUpdate();
+
+            transaction.commit();
+            return rows > 0;
+        }catch (Exception e){
+            if (transaction !=null && transaction.getStatus().canRollback()){
+                transaction.rollback();
+            }
+            e.printStackTrace();
+            return false;
         }
     }
 }
