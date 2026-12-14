@@ -10,6 +10,8 @@ import org.hibernate.Transaction;
 import java.util.Collections;
 import java.util.List;
 
+import static javax.swing.text.html.HTML.Tag.OL;
+
 public class DeviceIntakeRepository {
 
     public boolean addDeviceIntake(DeviceIntakeDTO) {
@@ -82,6 +84,14 @@ public class DeviceIntakeRepository {
             Long count = session1.createQuery("SELECT COUNT(d) FROM DeviceIntakeEntity d", Long.class)
                     .uniqueResult();
             return count != null ? count : OL;
+
+        }
+    }
+    public DeviceIntakeEntity updateDeviceIntakeData(String repairId){
+        try (Session session1 = HibernateUtil.getSession()){
+            return session1.createQuery("FROM DeviceIntakeEntity d WHERE d.repairId = :repairId",DeviceIntakeEntity.class)
+                    .setParameter("repairId",repairId)
+                    .uniqueResult();
 
         }
     }
