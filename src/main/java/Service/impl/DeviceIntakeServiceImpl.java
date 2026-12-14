@@ -7,6 +7,7 @@ import Util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class DeviceIntakeServiceImpl implements DeviceIntakeService {
@@ -41,6 +42,28 @@ public class DeviceIntakeServiceImpl implements DeviceIntakeService {
 
     }
     public List<DeviceIntakeDTO>getAllDeviceIntakes(){
+        List<DeviceIntakeDTO> list = new ArrayList<>();
+        try (Session session1 = HibernateUtil.getSessionFactory().openSession()){
+            List<DeviceIntakeEntity> entities =session1.createQuery("FROM DeviceIntakeEntity",DeviceIntakeEntity.class).list();
+            for (DeviceIntakeEntity e : entities){
+                list.add(new DeviceIntakeDTO(
+                        e.getRepairId(),
+                        e.getCustomerId(),
+                        e.getDeviceType(),
+                        e.getBrand(),
+                        e.getModel(),
+                        e.getSerialNumber(),
+                        e.getRevciveDate(),
+                        e.getEstDate(),
+                        e.getTechnician(),
+                        e.getEstLKR(),
+                        e.getReportFalt()
 
+                ));
+            }
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+        return list;
     }
 }
