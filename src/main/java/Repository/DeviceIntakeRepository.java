@@ -168,4 +168,12 @@ public class DeviceIntakeRepository {
             return false;
         }
    }
+   public static  DeviceIntakeEntity getDeleteDeviceIntakeDetails(String repairId){
+        try(Session session1 = HibernateUtil.getSession()) {
+            return session1.createQuery("FROM DeviceIntakeEntity d WHERE d.repairId",DeviceIntakeEntity.class)
+                    .setParameter("repairId",repairId)
+                    .uniqueResult();
+
+        }
+   }
 }
