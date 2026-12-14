@@ -176,4 +176,28 @@ public class DeviceIntakeRepository {
 
         }
    }
+   public  List<DeviceIntakeEntity>serch(String serchText){
+        String pattern = "%"+(serchText == null ? "":serchText.trim().toLowerCase()) +"%";
+        try (Session session1 = HibernateUtil.getSession()){
+            return session1.createQuery(
+                    "FROM DeviceIntakeEntity d WHERE"+
+                            "LOWER(d.repairId) LIKE :search OR"+
+                            "LOWER(d.customerId) LIKE :search OR"+
+                            "LOWER(d.deviceType) LIKE :search OR"+
+                            "LOWER(d.brand) LIKE :search OR"+
+                            "LOWER(d.model) LIKE :search OR"+
+                            "LOWER(d.serialNumber) LIKE :search OR"+
+                            "LOWER(d.Technician) LIKE :search OR"+
+                            "LOWER(d.reportFalt) LIKE :search ",
+                    DeviceIntakeEntity.class
+
+            )
+                    .setParameter("search",pattern)
+                    .getResultList();
+
+        }catch (Exception e){
+            e.printStackTrace();
+            return Collections.emptyList();
+        }
+   }
 }
