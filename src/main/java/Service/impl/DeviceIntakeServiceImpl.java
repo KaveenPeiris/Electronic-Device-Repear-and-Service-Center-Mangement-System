@@ -66,4 +66,20 @@ public class DeviceIntakeServiceImpl implements DeviceIntakeService {
         }
         return list;
     }
+    public String genarateRepairId(){
+        try (Session session1 = HibernateUtil.getSessionFactory().openSession()){
+            String lastId = session1.createQuery(
+                    "SELECT d.repairId FROM DeviceIntakeEntity d ORDER BY d.repairId DESC",String.class)
+                    .setMaxResults(1)
+                    .uniqueResult();
+
+            if (lastId != null && lastId.startsWith("REP-")){
+                int num = Integer.parseInt(lastId.replace("REP-",""))+1;
+                return String.format("REP-%03d",num);
+            }
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+        return "REP-001";
+    }
 }
