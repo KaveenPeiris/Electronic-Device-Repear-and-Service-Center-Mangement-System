@@ -7,14 +7,17 @@ import org.hibernate.Hibernate;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
+import java.util.Collections;
+import java.util.List;
+
 public class DeviceIntakeRepository {
 
-    public boolean addDeviceIntake(DeviceIntakeDTO){
-        if (dto == null){
+    public boolean addDeviceIntake(DeviceIntakeDTO) {
+        if (dto == null) {
             return false;
         }
         Transaction transaction = null;
-        try (Session session1 = HibernateUtil.getSession()){
+        try (Session session1 = HibernateUtil.getSession()) {
             transaction = session1.beginTransaction();
 
             DeviceIntakeEntity entity = new DeviceIntakeEntity();
@@ -34,32 +37,44 @@ public class DeviceIntakeRepository {
             transaction.commit();
             return true;
 
-        }catch (Exception e){
-            if (transaction != null && transaction.getStatus().canRollback()){
+        } catch (Exception e) {
+            if (transaction != null && transaction.getStatus().canRollback()) {
                 transaction.rollback();
             }
             e.printStackTrace();
             return false;
         }
     }
-public String genareteId(){
-        try (Session session1 = HibernateUtil.getSession()){
+
+    public String genareteId() {
+        try (Session session1 = HibernateUtil.getSession()) {
             String lastId = session1.createQuery(
-                    "SELECT d.repairId FROM DeviceIntakeEntity d ORDER BY d.repairId DESC",
-                    String.class
-            )
+                            "SELECT d.repairId FROM DeviceIntakeEntity d ORDER BY d.repairId DESC",
+                            String.class
+                    )
                     .setMaxResults(1)
                     .uniqueResult();
-            if (lastId == null){
+            if (lastId == null) {
                 return "R001";
 
             }
-            if (!lastId.matches("R\\d+")){
+            if (!lastId.matches("R\\d+")) {
                 throw new IllegalStateException("Invalid Repair Id in the database :" + lastId);
 
-               int number = Integer.parseInt(lastId.substring(1));
-                return String.format("R%03d",number +1);
+                int number = Integer.parseInt(lastId.substring(1));
+                return String.format("R%03d", number + 1);
             }
         }
-}
+    }
+    public List<DeviceIntakeEntity>getAllDeviceIntake(){
+        try (Session session1 = HibernateUtil.getSession()){
+            return session1.createQuery("FROM DeviceIntakeEntity d" , DeviceIntakeEntity.class)
+                    .getResultList();
+
+
+        }catch (Exception e){
+            e.printStackTrace();
+            return Collections.emptyList();
+        }
+    }
 }
