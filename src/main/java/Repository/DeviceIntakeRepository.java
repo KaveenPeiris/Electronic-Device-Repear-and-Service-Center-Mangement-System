@@ -147,4 +147,25 @@ public class DeviceIntakeRepository {
 
         }
     }
+   public boolean deleteDeviceIntake(String repairId){
+        Transaction transaction = null;
+        try (Session session1 = HibernateUtil.getSession()){
+            transaction = session1.beginTransaction();
+
+            String hql ="DELETE FROM DeviceIntakeEntity d WHERE d.repairId = :repairId";
+            int rows = session1.createMutationQuery(hql)
+                    .setParameter("repairId",repairId)
+                    .executeUpdate();
+
+            transaction.commit();
+            return rows >0;
+
+        }catch (Exception e){
+            if (transaction != null && transaction.getStatus().canRollback()){
+                transaction.rollback();
+            }
+            e.printStackTrace();
+            return false;
+        }
+   }
 }
