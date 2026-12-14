@@ -77,4 +77,12 @@ public class DeviceIntakeRepository {
             return Collections.emptyList();
         }
     }
+    public Long deviceIntakeCount(){
+        try (Session session1 = HibernateUtil.getSession()){
+            Long count = session1.createQuery("SELECT COUNT(d) FROM DeviceIntakeEntity d", Long.class)
+                    .uniqueResult();
+            return count != null ? count : OL;
+
+        }
+    }
 }
