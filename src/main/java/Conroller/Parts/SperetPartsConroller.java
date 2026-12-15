@@ -1,6 +1,7 @@
 package Conroller.Parts;
 
 import Model.dto.SparepartDTO;
+import Model.entity.SparepartsEntity;
 import Repository.SparepartRepository;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -19,6 +20,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import scene.SceneManager;
 
 import java.net.URL;
+import java.util.List;
 import java.util.ResourceBundle;
 
 import static org.hibernate.boot.models.xml.internal.XmlAnnotationHelper.applyFilters;
@@ -153,6 +155,35 @@ public class SperetPartsConroller {
     }
 
     private void loadSparePartsTable() {
+        List<SparepartsEntity> entities = sparepartRepository.getAllSpareParts();
+        masterPartsList.clear();
+
+        int lowStockCount = 0;
+        for (SparepartsEntity e : entities){
+            SparepartDTO dto = new SparepartDTO(
+                    e.getPartId(),
+                    e.getPartName(),
+                    e.getCategory(),
+                    e.getCompatibleDevice(),
+                    e.getUnitPrice(),
+                    e.getStockQuantity(),
+                    e.getReorderLevel(),
+                    e.getRestockQty()
+            );
+            masterPartsList.add(dto);
+
+            if (e.getStockQuantity() <= e.getReorderLevel()){
+                lowStockCount++;
+            }
+        }
+        if (lblPartCount !=null){
+            lblPartCount.setText(String.valueOf(masterPartsList.size()));
+        }
+        if (lblLowStockAlert !=null){
+            lblLowStockAlert.setText(lowStockCount + "Low Stock");
+
+        }
+        applyFilters();
     }
 
     private void setupSerchAndFilter() {
