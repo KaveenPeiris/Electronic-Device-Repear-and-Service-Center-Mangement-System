@@ -474,4 +474,10 @@ public class SperetPartsConroller {
             showAlert(Alert.AlertType.ERROR,"Failed to update spare part.");
         }
     }
+    private void  showAlert(Alert.AlertType,String message){
+        Alert alert = new Alert(type);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
 }
