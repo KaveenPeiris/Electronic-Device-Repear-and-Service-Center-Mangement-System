@@ -45,6 +45,36 @@ public class SparepartRepository {
         }
     }
 
+    public boolean deleteSparePart(String partId){
+        if (PartId == null || partId.isBlank()){
+            return false;
+        }
+
+        Transaction transaction = null;
+        try (Session session1 = HibernateUtil.getSession()){
+            transaction = session1.beginTransaction();
+            SparepartsEntity entity = session1.getReference(SparepartsEntity.class,partId.trim());
+
+            if (entity == null){
+                return false;
+            }
+            session1.remove(entity);
+            transaction.commit();
+            return true;
+        }catch (Exception e){
+            try {
+                if (transaction != null && transaction.isActive()){
+                    transaction.rollback();
+                }
+            }catch (Exception rollbackEx){
+                rollbackEx.printStackTrace();
+            }
+            System.err.println("Can't Delete Spare part Error...: "+e.getMessage());
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     private String genaretePartId() {
     }
 }
