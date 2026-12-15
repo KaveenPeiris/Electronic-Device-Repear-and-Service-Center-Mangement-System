@@ -2,6 +2,7 @@ package Conroller.Parts;
 
 import Model.dto.SparepartDTO;
 import Repository.SparepartRepository;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -14,6 +15,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import scene.SceneManager;
 
 import java.net.URL;
@@ -146,6 +148,27 @@ public class SperetPartsConroller {
         setupSerchAndFilter();
         loadSparePartsTable();
         handleGeneratePartId(null);
+    }
+
+    private void setupTableColumns() {
+        colPartId.setCellFactory(new PropertyValueFactory<>("partId"));
+        colPartName.setCellFactory(new PropertyValueFactory<>("partName"));
+        colCategory.setCellFactory(new PropertyValueFactory<>("category"));
+        colCompatibleDevice.setCellFactory(new PropertyValueFactory<>("compatibleDevice"));
+        colUnitPrice.setCellFactory(new PropertyValueFactory<>("UnitPrice"));
+        colStockQty.setCellFactory(new PropertyValueFactory<>("stockQuantity"));
+        colReorderLevel.setCellFactory(new PropertyValueFactory<>("reorderLevel"));
+
+        colStockStatus.setCellFactory(cellData ->{
+            SparepartDTO part = cellData.getValue();
+            if (part.getStockQuantity() <= 0){
+                return new SimpleStringProperty("Out of Stock");
+            }else if(part.getStockQuantity() <= part.getReorderLevel()){
+                return new SimpleStringProperty("Low Stock");
+            }else {
+                return new SimpleStringProperty("In Stock");
+            }
+        });
     }
 
     private void setupCategoryComboBox() {
