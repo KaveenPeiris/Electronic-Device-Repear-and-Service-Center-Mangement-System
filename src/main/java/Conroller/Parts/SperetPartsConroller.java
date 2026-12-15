@@ -291,7 +291,21 @@ public class SperetPartsConroller {
 
     @FXML
     void handleAddPart(ActionEvent event) {
+        SparepartDTO dto = buildDtoFromForm();
+        if (dto = null){
+            return;
+        }
+        if (dto.getPartId().isEmpty()){
+            dto.getPartId(sparepartRepository.genaretePartId());
 
+            boolean isSaved = sparepartRepository.addSparePart(dto);
+            if (isSaved){
+                showAlert(Alert.AlertType.INFORMATION,"Spare part saved successfully.");
+
+            }else {
+                showAlert(Alert.AlertType.ERROR,"Failed to save spare part. Please check if the Part ID already exists.");
+            }
+        }
     }
 
     @FXML
