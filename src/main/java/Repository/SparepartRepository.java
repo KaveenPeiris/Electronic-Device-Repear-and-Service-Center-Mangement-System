@@ -76,5 +76,23 @@ public class SparepartRepository {
     }
 
     private String genaretePartId() {
+        try (Session session1 = HibernateUtil.getSession()){
+            String lastId = session1.createQuery(
+                    "SELECT p.partId FROM SparepartsEntity p ORDER BY p.partId DESC",
+                    String.class
+            )
+                    .setMaxResults(1)
+                    .uniqueResult();
+            if (lastId == null || !lastId.matches("p\\d+")){
+                return "P001";
+            }
+
+            int number = Integer.parseInt(lastId.substring(1));
+            return String.format("P%03d",number+1);
+
+        }catch (Exception e){
+            e.printStackTrace();
+            return "P001";
+        }
     }
 }
