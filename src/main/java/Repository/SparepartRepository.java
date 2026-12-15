@@ -6,6 +6,9 @@ import Util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
+import java.util.Collections;
+import java.util.List;
+
 public class SparepartRepository {
     public boolean addSparePart(SparepartDTO dto){
         if (dto==null){
@@ -93,6 +96,18 @@ public class SparepartRepository {
         }catch (Exception e){
             e.printStackTrace();
             return "P001";
+        }
+    }
+    public List<SparepartsEntity>getAllSpareParts(){
+        try (Session session1 = HibernateUtil.getSession()){
+            return session1.createQuery(
+                    "FROM SparepartsEntity p ORDER BY p.partId ASC",
+                    SparepartsEntity.class
+            )
+                    .getResultList();
+        }catch (Exception e){
+            e.printStackTrace();
+            return Collections.emptyList();
         }
     }
 }
