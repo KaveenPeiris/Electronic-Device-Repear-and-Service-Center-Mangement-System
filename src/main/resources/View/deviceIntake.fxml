@@ -204,9 +204,14 @@
                                     GridPane.columnIndex="1" GridPane.rowIndex="7" />
 
                         <Label style="-fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #334155;" text="Technician *" GridPane.columnIndex="0" GridPane.rowIndex="8" />
-                        <ComboBox fx:id="cmbTechnician" maxWidth="1.7976931348623157E308" promptText="Select or enter technician"
-                                  style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 2 4 2 4;"
-                                  GridPane.columnIndex="1" GridPane.rowIndex="8" />
+                        <HBox spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="8">
+                            <ComboBox fx:id="cmbTechnician" maxWidth="1.7976931348623157E308" promptText="Select or enter technician"
+                                      style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 2 4 2 4;"
+                                      HBox.hgrow="ALWAYS" />
+                            <Button fx:id="btnAddTechnician" onAction="#handleAddTechnician"
+                                    style="-fx-background-color: #e0f2fe; -fx-text-fill: #0369a1; -fx-border-color: #7dd3fc; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-weight: bold; -fx-padding: 6 11 6 11; -fx-cursor: hand;"
+                                    text="+" />
+                        </HBox>
 
                         <Label style="-fx-font-size: 12.5px; -fx-font-weight: bold; -fx-text-fill: #334155;" text="Service Charge (LKR) *" GridPane.columnIndex="0" GridPane.rowIndex="9" />
                         <TextField fx:id="txtServiceCharge" promptText="0.00"
