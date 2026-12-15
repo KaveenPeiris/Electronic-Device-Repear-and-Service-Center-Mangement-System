@@ -360,7 +360,13 @@ public class SperetPartsConroller {
 
     @FXML
     void handleGeneratePartId(ActionEvent event) {
-
+        String nextId = sparepartRepository.genaretePartId();
+        if (txtPartId != null){
+            txtPartId.setText(nextId);
+        }
+        if (lblPartBadge != null){
+            lblPartBadge.setText(nextId);
+        }
     }
 
     @FXML
