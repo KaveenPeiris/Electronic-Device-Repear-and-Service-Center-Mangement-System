@@ -11,6 +11,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -22,6 +23,7 @@ import scene.SceneManager;
 
 import java.net.URL;
 import java.util.List;
+import java.util.Optional;
 import java.util.ResourceBundle;
 
 import static org.hibernate.boot.models.xml.internal.XmlAnnotationHelper.applyFilters;
@@ -324,6 +326,29 @@ public class SperetPartsConroller {
 
     @FXML
     void handleDeletePart(ActionEvent event) {
+        String partId = txtPartId.getText() !=null ? txtPartId.getText().trim() :"";
+        if (partId.isEmpty()){
+            showAlert(Alert.AlertType.WARNING,"Please select a spare part from the table to delete.");
+            return;
+
+        }
+        Alert confrim = new Alert(Alert.AlertType.CONFIRMATION);
+                confirm.setHeaderText(null);
+                confrim.setContentText(partId+"Are you sure you want to delete this spare part?");
+                Optional<ButtonType> result = confrim.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK){
+            boolean isDeleted = sparepartRepository.deleteSparePart(partId);
+            if (isDeleted){
+                showAlert(Alert.AlertType.INFORMATION,"Spare part deleted successfully.");
+                loadSparePartsTable();
+                handleClearForm(null);
+            }else {
+                showAlert(Alert.AlertType.ERROR,"Failed to delete spare part.");
+
+            }
+
+        }
+
 
     }
 
