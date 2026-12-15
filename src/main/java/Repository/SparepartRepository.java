@@ -51,6 +51,45 @@ public class SparepartRepository {
         }
     }
 
+    public boolean updateSparePart(SparepartDTO dto) {
+        if (dto == null || dto.getPartId() == null || dto.getPartId().isBlank()) {
+            return false;
+        }
+
+        Transaction transaction = null;
+        try (Session session1 = HibernateUtil.getSession()) {
+            transaction = session1.beginTransaction();
+            SparepartsEntity entity = session1.get(SparepartsEntity.class, dto.getPartId().trim());
+
+            if (entity == null) {
+                return false;
+            }
+
+            entity.setPartName(dto.getPartName() != null ? dto.getPartName().trim() : "");
+            entity.setCategory(dto.getCategory() != null ? dto.getCategory().trim() : "");
+            entity.setCompatibleDevice(dto.getCompatibleDevice() != null ? dto.getCompatibleDevice().trim() : "");
+            entity.setUnitPrice(dto.getUnitPrice());
+            entity.setStockQuantity(dto.getStockQuantity());
+            entity.setReorderLevel(dto.getReorderLevel());
+            entity.setRestockQty(dto.getRestockQty());
+
+            session1.merge(entity);
+            transaction.commit();
+            return true;
+        } catch (Exception e) {
+            try {
+                if (transaction != null && transaction.isActive()) {
+                    transaction.rollback();
+                }
+            } catch (Exception rollbackEx) {
+                rollbackEx.printStackTrace();
+            }
+            System.err.println("Can't Update Spare part Error...: " + e.getMessage());
+            e.printStackTrace();
+            return false;
+        }
+    }
+
     public boolean deleteSparePart(String partId) {
         if (partId == null || partId.isBlank()) {
             return false;

@@ -9,6 +9,7 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
@@ -26,9 +27,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
 
-import static org.hibernate.boot.models.xml.internal.XmlAnnotationHelper.applyFilters;
-
-public class SperetPartsConroller {
+public class SperetPartsConroller implements Initializable {
 
     @FXML
     private Button btnAdd;
@@ -85,28 +84,28 @@ public class SperetPartsConroller {
     private ComboBox<String> cmbCategory;
 
     @FXML
-    private TableColumn<SparepartDTO,String> colCategory;
+    private TableColumn<SparepartDTO, String> colCategory;
 
     @FXML
-    private TableColumn<SparepartDTO,String> colCompatibleDevice;
+    private TableColumn<SparepartDTO, String> colCompatibleDevice;
 
     @FXML
-    private TableColumn<SparepartDTO,String> colPartId;
+    private TableColumn<SparepartDTO, String> colPartId;
 
     @FXML
-    private TableColumn<SparepartDTO,String> colPartName;
+    private TableColumn<SparepartDTO, String> colPartName;
 
     @FXML
-    private TableColumn<SparepartDTO,Integer> colReorderLevel;
+    private TableColumn<SparepartDTO, Integer> colReorderLevel;
 
     @FXML
-    private TableColumn<SparepartDTO,Integer> colStockQty;
+    private TableColumn<SparepartDTO, Integer> colStockQty;
 
     @FXML
-    private TableColumn<SparepartDTO,String> colStockStatus;
+    private TableColumn<SparepartDTO, String> colStockStatus;
 
     @FXML
-    private TableColumn<SparepartDTO,Double> colUnitPrice;
+    private TableColumn<SparepartDTO, Double> colUnitPrice;
 
     @FXML
     private Label lblLowStockAlert;
@@ -148,7 +147,8 @@ public class SperetPartsConroller {
     private final ObservableList<SparepartDTO> masterPartsList = FXCollections.observableArrayList();
     private FilteredList<SparepartDTO> filteredPartsList;
 
-    public void initialize(URL url, ResourceBundle resourceBundle){
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
         setupCategoryComboBox();
         setupTableColumns();
         setupTableSelectionListener();
@@ -162,7 +162,7 @@ public class SperetPartsConroller {
         masterPartsList.clear();
 
         int lowStockCount = 0;
-        for (SparepartsEntity e : entities){
+        for (SparepartsEntity e : entities) {
             SparepartDTO dto = new SparepartDTO(
                     e.getPartId(),
                     e.getPartName(),
@@ -175,32 +175,57 @@ public class SperetPartsConroller {
             );
             masterPartsList.add(dto);
 
-            if (e.getStockQuantity() <= e.getReorderLevel()){
+            if (e.getStockQuantity() <= e.getReorderLevel()) {
                 lowStockCount++;
             }
         }
-        if (lblPartCount !=null){
+
+        if (lblPartCount != null) {
             lblPartCount.setText(String.valueOf(masterPartsList.size()));
         }
-        if (lblLowStockAlert !=null){
-            lblLowStockAlert.setText(lowStockCount + "Low Stock");
-
+        if (lblLowStockAlert != null) {
+            lblLowStockAlert.setText(lowStockCount + " Low Stock");
         }
         applyFilters();
     }
 
     private void applyFilters() {
+        if (filteredPartsList == null) {
+            return;
+        }
+
+        String searchText = (txtSearch != null && txtSearch.getText() != null)
+                ? txtSearch.getText().trim().toLowerCase()
+                : "";
+        boolean lowStockOnly = chkLowStockOnly != null && chkLowStockOnly.isSelected();
+
+        filteredPartsList.setPredicate(part -> {
+            if (lowStockOnly && part.getStockQuantity() > part.getReorderLevel()) {
+                return false;
+            }
+
+            if (searchText.isEmpty()) {
+                return true;
+            }
+
+            return (part.getPartId() != null && part.getPartId().toLowerCase().contains(searchText))
+                    || (part.getPartName() != null && part.getPartName().toLowerCase().contains(searchText))
+                    || (part.getCategory() != null && part.getCategory().toLowerCase().contains(searchText))
+                    || (part.getCompatibleDevice() != null && part.getCompatibleDevice().toLowerCase().contains(searchText));
+        });
     }
 
-    private SparepartDTO buildDtoFromForm(){
-        String partId = txtPartId.getText() !=null ? txtPartId.getText().trim() : "";
-        String partName= txtPartName.getText() !=null ? txtPartName.getText().trim() : "";
+    private SparepartDTO buildDtoFromForm() {
+        String partId = txtPartId.getText() != null ? txtPartId.getText().trim() : "";
+        String partName = txtPartName.getText() != null ? txtPartName.getText().trim() : "";
         String category = cmbCategory.getValue();
-        String compatibleDevice = txtCompatibleDevice.getText() != null ? txtCompatibleDevice.getText().trim() :"";
-        if (partName.isEmpty() || category == null || category.isBlank()){
-            showAlert(Alert.AlertType.WARNING,"Part Name and Category are required fields");
+        String compatibleDevice = txtCompatibleDevice.getText() != null ? txtCompatibleDevice.getText().trim() : "";
+
+        if (partName.isEmpty() || category == null || category.isBlank()) {
+            showAlert(Alert.AlertType.WARNING, "Part Name and Category are required fields");
             return null;
         }
+
         double unitPrice;
         int stockQty;
         int reorderLevel;
@@ -210,17 +235,19 @@ public class SperetPartsConroller {
             unitPrice = Double.parseDouble(txtUnitPrice.getText().trim());
             stockQty = Integer.parseInt(txtStockQty.getText().trim());
             reorderLevel = Integer.parseInt(txtReorderLevel.getText().trim());
-            if (txtRestockQty.getText() != null && !txtRestockQty.getText().trim().isEmpty()){
+            if (txtRestockQty.getText() != null && !txtRestockQty.getText().trim().isEmpty()) {
                 restockQty = Integer.parseInt(txtRestockQty.getText().trim());
             }
-        }catch (Exception e){
-            showAlert(Alert.AlertType.ERROR,"Please enter valid numeric values for Unit Price, Stock Qty, Reorder Level, and Restock Qty.");
+        } catch (Exception e) {
+            showAlert(Alert.AlertType.ERROR, "Please enter valid numeric values for Unit Price, Stock Qty, Reorder Level, and Restock Qty.");
             return null;
         }
-        if (unitPrice <0 || stockQty <0 || reorderLevel <0 || restockQty <0){
-            showAlert(Alert.AlertType.ERROR,"Price and quantity values must be 0 or greater.");
+
+        if (unitPrice < 0 || stockQty < 0 || reorderLevel < 0 || restockQty < 0) {
+            showAlert(Alert.AlertType.ERROR, "Price and quantity values must be 0 or greater.");
             return null;
         }
+
         return new SparepartDTO(
                 partId,
                 partName,
@@ -237,52 +264,55 @@ public class SperetPartsConroller {
         filteredPartsList = new FilteredList<>(masterPartsList, p -> true);
         tblSpareParts.setItems(filteredPartsList);
 
-        if (txtSearch !=null){
-            txtSearch.textProperty().addListener((obs,oldVal,newVal)-> applyFilters());
+        if (txtSearch != null) {
+            txtSearch.textProperty().addListener((obs, oldVal, newVal) -> applyFilters());
         }
     }
 
     private void setupTableSelectionListener() {
-        tblSpareParts.getSelectionModel().selectedItemProperty().addListener(obs, oldSelection , selected)->{
-            if(selected != null){
+        tblSpareParts.getSelectionModel().selectedItemProperty().addListener((obs, oldSelection, selected) -> {
+            if (selected != null) {
                 txtPartId.setText(selected.getPartId());
-                if(lblPartBadge !=null){
-                    lblPartBadge.setText(selected.getPartId);
+                if (lblPartBadge != null) {
+                    lblPartBadge.setText(selected.getPartId());
                 }
                 txtPartName.setText(selected.getPartName());
                 cmbCategory.setValue(selected.getCategory());
                 txtCompatibleDevice.setText(selected.getCompatibleDevice());
-                textUnitPrice.setText(String.valueOf(selected.getUnitPrice()));
+                txtUnitPrice.setText(String.valueOf(selected.getUnitPrice()));
                 txtStockQty.setText(String.valueOf(selected.getStockQuantity()));
-                txtReorderLevel.setText(String.valueOf(selected.getRecorderLevel()));
+                txtReorderLevel.setText(String.valueOf(selected.getReorderLevel()));
                 txtRestockQty.setText(String.valueOf(selected.getRestockQty()));
             }
-        }
+        });
     }
 
     private void setupTableColumns() {
-        colPartId.setCellFactory(new PropertyValueFactory<>("partId"));
-        colPartName.setCellFactory(new PropertyValueFactory<>("partName"));
-        colCategory.setCellFactory(new PropertyValueFactory<>("category"));
-        colCompatibleDevice.setCellFactory(new PropertyValueFactory<>("compatibleDevice"));
-        colUnitPrice.setCellFactory(new PropertyValueFactory<>("UnitPrice"));
-        colStockQty.setCellFactory(new PropertyValueFactory<>("stockQuantity"));
-        colReorderLevel.setCellFactory(new PropertyValueFactory<>("reorderLevel"));
+        colPartId.setCellValueFactory(new PropertyValueFactory<>("partId"));
+        colPartName.setCellValueFactory(new PropertyValueFactory<>("partName"));
+        colCategory.setCellValueFactory(new PropertyValueFactory<>("category"));
+        colCompatibleDevice.setCellValueFactory(new PropertyValueFactory<>("compatibleDevice"));
+        colUnitPrice.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
+        colStockQty.setCellValueFactory(new PropertyValueFactory<>("stockQuantity"));
+        colReorderLevel.setCellValueFactory(new PropertyValueFactory<>("reorderLevel"));
 
-        colStockStatus.setCellFactory(cellData ->{
+        colStockStatus.setCellValueFactory(cellData -> {
             SparepartDTO part = cellData.getValue();
-            if (part.getStockQuantity() <= 0){
+            if (part == null) {
+                return new SimpleStringProperty("");
+            }
+            if (part.getStockQuantity() <= 0) {
                 return new SimpleStringProperty("Out of Stock");
-            }else if(part.getStockQuantity() <= part.getReorderLevel()){
+            } else if (part.getStockQuantity() <= part.getReorderLevel()) {
                 return new SimpleStringProperty("Low Stock");
-            }else {
+            } else {
                 return new SimpleStringProperty("In Stock");
             }
         });
     }
 
     private void setupCategoryComboBox() {
-        cmbCategory.setItems(FXCollections.observableList(
+        cmbCategory.setItems(FXCollections.observableArrayList(
                 "Display/Screen",
                 "Battery",
                 "Charging Port",
@@ -298,19 +328,20 @@ public class SperetPartsConroller {
     @FXML
     void handleAddPart(ActionEvent event) {
         SparepartDTO dto = buildDtoFromForm();
-        if (dto = null){
+        if (dto == null) {
             return;
         }
-        if (dto.getPartId().isEmpty()){
-            dto.getPartId(sparepartRepository.genaretePartId());
+        if (dto.getPartId().isEmpty()) {
+            dto.setPartId(sparepartRepository.genaretePartId());
+        }
 
-            boolean isSaved = sparepartRepository.addSparePart(dto);
-            if (isSaved){
-                showAlert(Alert.AlertType.INFORMATION,"Spare part saved successfully.");
-
-            }else {
-                showAlert(Alert.AlertType.ERROR,"Failed to save spare part. Please check if the Part ID already exists.");
-            }
+        boolean isSaved = sparepartRepository.addSparePart(dto);
+        if (isSaved) {
+            showAlert(Alert.AlertType.INFORMATION, "Spare part saved successfully.");
+            loadSparePartsTable();
+            handleClearForm(null);
+        } else {
+            showAlert(Alert.AlertType.ERROR, "Failed to save spare part. Please check if the Part ID already exists.");
         }
     }
 
@@ -323,52 +354,50 @@ public class SperetPartsConroller {
         txtReorderLevel.clear();
         txtUnitPrice.clear();
         txtRestockQty.clear();
-        txtSearch.clear();
+        if (txtSearch != null) {
+            txtSearch.clear();
+        }
         cmbCategory.getSelectionModel().clearSelection();
         tblSpareParts.getSelectionModel().clearSelection();
+        handleGeneratePartId(null);
     }
 
     @FXML
     void handleDeletePart(ActionEvent event) {
-        String partId = txtPartId.getText() !=null ? txtPartId.getText().trim() :"";
-        if (partId.isEmpty()){
-            showAlert(Alert.AlertType.WARNING,"Please select a spare part from the table to delete.");
+        String partId = txtPartId.getText() != null ? txtPartId.getText().trim() : "";
+        if (partId.isEmpty()) {
+            showAlert(Alert.AlertType.WARNING, "Please select a spare part from the table to delete.");
             return;
-
         }
-        Alert confrim = new Alert(Alert.AlertType.CONFIRMATION);
-                confirm.setHeaderText(null);
-                confrim.setContentText(partId+"Are you sure you want to delete this spare part?");
-                Optional<ButtonType> result = confrim.showAndWait();
-        if (result.isPresent() && result.get() == ButtonType.OK){
+
+        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+        confirm.setHeaderText(null);
+        confirm.setContentText(partId + " Are you sure you want to delete this spare part?");
+        Optional<ButtonType> result = confirm.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
             boolean isDeleted = sparepartRepository.deleteSparePart(partId);
-            if (isDeleted){
-                showAlert(Alert.AlertType.INFORMATION,"Spare part deleted successfully.");
+            if (isDeleted) {
+                showAlert(Alert.AlertType.INFORMATION, "Spare part deleted successfully.");
                 loadSparePartsTable();
                 handleClearForm(null);
-            }else {
-                showAlert(Alert.AlertType.ERROR,"Failed to delete spare part.");
-
+            } else {
+                showAlert(Alert.AlertType.ERROR, "Failed to delete spare part.");
             }
-
         }
-
-
     }
 
     @FXML
     void handleFilterLowStock(ActionEvent event) {
         applyFilters();
-
     }
 
     @FXML
     void handleGeneratePartId(ActionEvent event) {
         String nextId = sparepartRepository.genaretePartId();
-        if (txtPartId != null){
+        if (txtPartId != null) {
             txtPartId.setText(nextId);
         }
-        if (lblPartBadge != null){
+        if (lblPartBadge != null) {
             lblPartBadge.setText(nextId);
         }
     }
@@ -426,59 +455,59 @@ public class SperetPartsConroller {
     @FXML
     void handleRestockPart(ActionEvent event) {
         SparepartDTO selected = tblSpareParts.getSelectionModel().getSelectedItem();
-        if (selected == null){
-            showAlert(Alert.AlertType.ERROR,"Please select a spare part from the table to restock");
+        if (selected == null) {
+            showAlert(Alert.AlertType.ERROR, "Please select a spare part from the table to restock");
             return;
-
-
         }
+
         int addQty;
-        try{
+        try {
             addQty = Integer.parseInt(txtRestockQty.getText().trim());
-
-        }catch (Exception e){
-            showAlert(Alert.AlertType.ERROR,"Please enter a valid numeric value for Restock Qty.");
+        } catch (Exception e) {
+            showAlert(Alert.AlertType.ERROR, "Please enter a valid numeric value for Restock Qty.");
             return;
         }
-        if (addQty <= 0){
-            showAlert(Alert.AlertType.WARNING,"Restock Qty must be greater than 0.");
-            return;
 
+        if (addQty <= 0) {
+            showAlert(Alert.AlertType.WARNING, "Restock Qty must be greater than 0.");
+            return;
         }
+
         selected.setStockQuantity(selected.getStockQuantity() + addQty);
-        selected.getRestockQty(addQty);
+        selected.setRestockQty(addQty);
 
         boolean isUpdated = sparepartRepository.updateSparePart(selected);
-        if (isUpdated){
-            showAlert(Alert.AlertType.INFORMATION,selected.getPartId() + " stock updated by  + addQty + .");
+        if (isUpdated) {
+            showAlert(Alert.AlertType.INFORMATION, selected.getPartId() + " stock updated by +" + addQty + ".");
             loadSparePartsTable();
             handleClearForm(null);
-
-        }else {
-            showAlert(Alert.AlertType.ERROR,"Failed to update stock.");
+        } else {
+            showAlert(Alert.AlertType.ERROR, "Failed to update stock.");
         }
     }
 
     @FXML
     void handleUpdatePart(ActionEvent event) {
         SparepartDTO dto = buildDtoFromForm();
-        if (dto == null){
+        if (dto == null) {
             return;
         }
-        if (dto.getPartId().isEmpty()){
-            showAlert(Alert.AlertType.WARNING,"Please select a spare part from the table to update.");
+        if (dto.getPartId().isEmpty()) {
+            showAlert(Alert.AlertType.WARNING, "Please select a spare part from the table to update.");
             return;
         }
-        boolean isUpdated = sparepartRepository.addSparePart(dto);
-        if (isUpdated){
-            showAlert(Alert.AlertType.INFORMATION,"Spare part updated successfully. ");
+
+        boolean isUpdated = sparepartRepository.updateSparePart(dto);
+        if (isUpdated) {
+            showAlert(Alert.AlertType.INFORMATION, "Spare part updated successfully.");
             loadSparePartsTable();
             handleClearForm(null);
-        }else {
-            showAlert(Alert.AlertType.ERROR,"Failed to update spare part.");
+        } else {
+            showAlert(Alert.AlertType.ERROR, "Failed to update spare part.");
         }
     }
-    private void  showAlert(Alert.AlertType, Alert.AlertType warning, String message){
+
+    private void showAlert(Alert.AlertType type, String message) {
         Alert alert = new Alert(type);
         alert.setHeaderText(null);
         alert.setContentText(message);
