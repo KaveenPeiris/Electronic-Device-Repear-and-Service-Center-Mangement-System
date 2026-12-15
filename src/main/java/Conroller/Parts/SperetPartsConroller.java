@@ -1,5 +1,10 @@
 package Conroller.Parts;
 
+import Model.dto.SparepartDTO;
+import Repository.SparepartRepository;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -10,6 +15,9 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import scene.SceneManager;
+
+import java.net.URL;
+import java.util.ResourceBundle;
 
 public class SperetPartsConroller {
 
@@ -126,6 +134,33 @@ public class SperetPartsConroller {
 
     @FXML
     private TextField txtUnitPrice;
+
+    private final SparepartRepository sparepartRepository = new SparepartRepository();
+    private final ObservableList<SparepartDTO> masterPartsList = FXCollections.observableArrayList();
+    private FilteredList<SparepartDTO> filteredPartsList;
+
+    public void initialize(URL url, ResourceBundle resourceBundle){
+        setupCategoryComboBox();
+        setupTableColumns();
+        setupTableSelectionListener();
+        setupSerchAndFilter();
+        loadSparePartsTable();
+        handleGeneratePartId(null);
+    }
+
+    private void setupCategoryComboBox() {
+        cmbCategory.setItems(FXCollections.observableList(
+                "Display/Screen",
+                "Battery",
+                "Charging Port",
+                "Motherboard",
+                "RAM / Storage",
+                "Keybord / Touchpad",
+                "Cooling Fan",
+                "Camera / Speaker",
+                "Other Itmes"
+        ));
+    }
 
     @FXML
     void handleAddPart(ActionEvent event) {
