@@ -82,31 +82,31 @@ public class SperetPartsConroller {
     private CheckBox chkLowStockOnly;
 
     @FXML
-    private ComboBox<?> cmbCategory;
+    private ComboBox<String> cmbCategory;
 
     @FXML
-    private TableColumn<?, ?> colCategory;
+    private TableColumn<SparepartDTO,String> colCategory;
 
     @FXML
-    private TableColumn<?, ?> colCompatibleDevice;
+    private TableColumn<SparepartDTO,String> colCompatibleDevice;
 
     @FXML
-    private TableColumn<?, ?> colPartId;
+    private TableColumn<SparepartDTO,String> colPartId;
 
     @FXML
-    private TableColumn<?, ?> colPartName;
+    private TableColumn<SparepartDTO,String> colPartName;
 
     @FXML
-    private TableColumn<?, ?> colReorderLevel;
+    private TableColumn<SparepartDTO,Integer> colReorderLevel;
 
     @FXML
-    private TableColumn<?, ?> colStockQty;
+    private TableColumn<SparepartDTO,Integer> colStockQty;
 
     @FXML
-    private TableColumn<?, ?> colStockStatus;
+    private TableColumn<SparepartDTO,String> colStockStatus;
 
     @FXML
-    private TableColumn<?, ?> colUnitPrice;
+    private TableColumn<SparepartDTO,Double> colUnitPrice;
 
     @FXML
     private Label lblLowStockAlert;
@@ -118,7 +118,7 @@ public class SperetPartsConroller {
     private Label lblPartCount;
 
     @FXML
-    private TableView<?> tblSpareParts;
+    private TableView<SparepartDTO> tblSpareParts;
 
     @FXML
     private TextField txtCompatibleDevice;
@@ -188,6 +188,10 @@ public class SperetPartsConroller {
         }
         applyFilters();
     }
+
+    private void applyFilters() {
+    }
+
     private SparepartDTO buildDtoFromForm(){
         String partId = txtPartId.getText() !=null ? txtPartId.getText().trim() : "";
         String partName= txtPartName.getText() !=null ? txtPartName.getText().trim() : "";
@@ -474,7 +478,7 @@ public class SperetPartsConroller {
             showAlert(Alert.AlertType.ERROR,"Failed to update spare part.");
         }
     }
-    private void  showAlert(Alert.AlertType,String message){
+    private void  showAlert(Alert.AlertType, Alert.AlertType warning, String message){
         Alert alert = new Alert(type);
         alert.setHeaderText(null);
         alert.setContentText(message);
