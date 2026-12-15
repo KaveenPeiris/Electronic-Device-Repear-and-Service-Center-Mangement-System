@@ -9,6 +9,7 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
@@ -184,6 +185,46 @@ public class SperetPartsConroller {
 
         }
         applyFilters();
+    }
+    private SparepartDTO buildDtoFromForm(){
+        String partId = txtPartId.getText() !=null ? txtPartId.getText().trim() : "";
+        String partName= txtPartName.getText() !=null ? txtPartName.getText().trim() : "";
+        String category = cmbCategory.getValue();
+        String compatibleDevice = txtCompatibleDevice.getText() != null ? txtCompatibleDevice.getText().trim() :"";
+        if (partName.isEmpty() || category == null || category.isBlank()){
+            showAlert(Alert.AlertType.WARNING,"Part Name and Category are required fields");
+            return null;
+        }
+        double unitPrice;
+        int stockQty;
+        int reorderLevel;
+        int restockQty = 0;
+
+        try {
+            unitPrice = Double.parseDouble(txtUnitPrice.getText().trim());
+            stockQty = Integer.parseInt(txtStockQty.getText().trim());
+            reorderLevel = Integer.parseInt(txtReorderLevel.getText().trim());
+            if (txtRestockQty.getText() != null && !txtRestockQty.getText().trim().isEmpty()){
+                restockQty = Integer.parseInt(txtRestockQty.getText().trim());
+            }
+        }catch (Exception e){
+            showAlert(Alert.AlertType.ERROR,"Please enter valid numeric values for Unit Price, Stock Qty, Reorder Level, and Restock Qty.");
+            return null;
+        }
+        if (unitPrice <0 || stockQty <0 || reorderLevel <0 || restockQty <0){
+            showAlert(Alert.AlertType.ERROR,"Price and quantity values must be 0 or greater.");
+            return null;
+        }
+        return new SparepartDTO(
+                partId,
+                partName,
+                category,
+                compatibleDevice,
+                unitPrice,
+                stockQty,
+                reorderLevel,
+                restockQty
+        );
     }
 
     private void setupSerchAndFilter() {
