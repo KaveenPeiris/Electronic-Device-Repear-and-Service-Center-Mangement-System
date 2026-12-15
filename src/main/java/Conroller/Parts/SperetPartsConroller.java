@@ -394,6 +394,21 @@ public class SperetPartsConroller {
 
     @FXML
     void handleUpdatePart(ActionEvent event) {
-
+        SparepartDTO dto = buildDtoFromForm();
+        if (dto == null){
+            return;
+        }
+        if (dto.getPartId().isEmpty()){
+            showAlert(Alert.AlertType.WARNING,"Please select a spare part from the table to update.");
+            return;
+        }
+        boolean isUpdated = sparepartRepository.addSparePart(dto);
+        if (isUpdated){
+            showAlert(Alert.AlertType.INFORMATION,"Spare part updated successfully. ");
+            loadSparePartsTable();
+            handleClearForm(null);
+        }else {
+            showAlert(Alert.AlertType.ERROR,"Failed to update spare part.");
+        }
     }
 }
