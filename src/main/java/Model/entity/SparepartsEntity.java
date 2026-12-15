@@ -1,7 +1,13 @@
 package Model.entity;
 
-public class SparepartsEntity {
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
+@Entity
+@Table(name ="Sparepart" )
+public class SparepartsEntity {
+    @Id
     private String partId;
     private String partName;
     private String category;
@@ -87,5 +93,8 @@ public class SparepartsEntity {
                 ", reorderLevel=" + reorderLevel +
                 ", restockQty=" + restockQty +
                 '}';
+    }
+
+    public void getCompatibleDevice(String s) {
     }
 }
