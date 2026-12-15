@@ -17,38 +17,53 @@ public class DeviceIntakeRepository {
             return false;
         }
 
+        String repairId = dto.getRepairId();
+        if (repairId == null || repairId.isBlank()) {
+            repairId = genareteId();
+        }
+
         Transaction transaction = null;
-        try (Session session1 = HibernateUtil.getSession()) {
-            transaction = session1.beginTransaction();
+        try (Session session = HibernateUtil.getSession()) {
+            transaction = session.beginTransaction();
 
             DeviceIntakeEntity entity = new DeviceIntakeEntity();
-            entity.setRepairId(dto.getRepairId());
+            entity.setRepairId(repairId);
             entity.setCustomerId(dto.getCustomerId());
             entity.setDeviceType(dto.getDeviceType());
-            entity.setBrand(dto.getBrand());
-            entity.setModel(dto.getModel());
-            entity.setSerialNumber(dto.getSerialNumber());
-            entity.setRevciveDate(dto.getRevciveDate());
-            entity.setEstDate(dto.getEstDate());
-            entity.setTechnician(dto.getTechnician());
+            entity.setBrand(dto.getBrand() != null ? dto.getBrand() : "");
+            entity.setModel(dto.getModel() != null ? dto.getModel() : "");
+            entity.setSerialNumber(dto.getSerialNumber() != null ? dto.getSerialNumber() : "");
+            entity.setRevciveDate(dto.getRevciveDate() != null ? dto.getRevciveDate() : LocalDate.now());
+            entity.setEstDate(dto.getEstDate() != null ? dto.getEstDate() : LocalDate.now().plusDays(3));
+            entity.setTechnician(dto.getTechnician() != null ? dto.getTechnician() : "Unassigned");
             entity.setEstLKR(dto.getEstLKR());
-            entity.setReportFalt(dto.getReportFalt());
+            entity.setReportFalt(dto.getReportFalt() != null ? dto.getReportFalt() : "");
 
-            session1.persist(entity);
+            session.persist(entity);
             transaction.commit();
             return true;
         } catch (Exception e) {
-            if (transaction != null && transaction.getStatus().canRollback()) {
-                transaction.rollback();
+            try {
+                if (transaction != null && transaction.isActive()) {
+                    transaction.rollback();
+                }
+            } catch (Exception rollbackEx) {
+                rollbackEx.printStackTrace();
             }
+            System.err.println("Error saving DeviceIntake: " + e.getMessage());
             e.printStackTrace();
+            Throwable root = e;
+            while (root.getCause() != null) {
+                root = root.getCause();
+            }
+            System.err.println("ROOT CAUSE: " + root.getMessage());
             return false;
         }
     }
 
     public String genareteId() {
-        try (Session session1 = HibernateUtil.getSession()) {
-            String lastId = session1.createQuery(
+        try (Session session = HibernateUtil.getSession()) {
+            String lastId = session.createQuery(
                             "SELECT d.repairId FROM DeviceIntakeEntity d ORDER BY d.repairId DESC",
                             String.class
                     )
@@ -67,8 +82,8 @@ public class DeviceIntakeRepository {
     }
 
     public List<DeviceIntakeEntity> getAllDeviceIntake() {
-        try (Session session1 = HibernateUtil.getSession()) {
-            return session1.createQuery("FROM DeviceIntakeEntity d", DeviceIntakeEntity.class)
+        try (Session session = HibernateUtil.getSession()) {
+            return session.createQuery("FROM DeviceIntakeEntity d", DeviceIntakeEntity.class)
                     .getResultList();
         } catch (Exception e) {
             e.printStackTrace();
@@ -77,122 +92,10 @@ public class DeviceIntakeRepository {
     }
 
     public Long deviceIntakeCount() {
-        try (Session session1 = HibernateUtil.getSession()) {
-            Long count = session1.createQuery("SELECT COUNT(d) FROM DeviceIntakeEntity d", Long.class)
+        try (Session session = HibernateUtil.getSession()) {
+            Long count = session.createQuery("SELECT COUNT(d) FROM DeviceIntakeEntity d", Long.class)
                     .uniqueResult();
             return count != null ? count : 0L;
-        }
-    }
-
-    public DeviceIntakeEntity updateDeviceIntakeData(String repairId) {
-        try (Session session1 = HibernateUtil.getSession()) {
-            return session1.createQuery("FROM DeviceIntakeEntity d WHERE d.repairId = :repairId", DeviceIntakeEntity.class)
-                    .setParameter("repairId", repairId)
-                    .uniqueResult();
-        }
-    }
-
-    public boolean updateDeviceIntake(String repairId, String customerId, String deviceType, String brand,
-                                      String model, String serialNumber, LocalDate revciveDate, LocalDate estDate,
-                                      String technician, double estLKR, String reportFalt) {
-        Transaction transaction = null;
-        try (Session session1 = HibernateUtil.getSession()) {
-            transaction = session1.beginTransaction();
-
-            String hql = "UPDATE DeviceIntakeEntity d SET " +
-                    "d.customerId = :customerId, " +
-                    "d.deviceType = :deviceType, " +
-                    "d.brand = :brand, " +
-                    "d.model = :model, " +
-                    "d.serialNumber = :serialNumber, " +
-                    "d.revciveDate = :revciveDate, " +
-                    "d.estDate = :estDate, " +
-                    "d.Technician = :technician, " +
-                    "d.estLKR = :estLKR, " +
-                    "d.reportFalt = :reportFalt " +
-                    "WHERE d.repairId = :repairId";
-
-            int rows = session1.createMutationQuery(hql)
-                    .setParameter("repairId", repairId)
-                    .setParameter("customerId", customerId)
-                    .setParameter("deviceType", deviceType)
-                    .setParameter("brand", brand)
-                    .setParameter("model", model)
-                    .setParameter("serialNumber", serialNumber)
-                    .setParameter("revciveDate", revciveDate)
-                    .setParameter("estDate", estDate)
-                    .setParameter("technician", technician)
-                    .setParameter("estLKR", estLKR)
-                    .setParameter("reportFalt", reportFalt)
-                    .executeUpdate();
-
-            transaction.commit();
-            return rows > 0;
-        } catch (Exception e) {
-            if (transaction != null && transaction.getStatus().canRollback()) {
-                transaction.rollback();
-            }
-            e.printStackTrace();
-            return false;
-        }
-    }
-
-    public boolean isDeviceIntake(String repairId) {
-        try (Session session1 = HibernateUtil.getSession()) {
-            DeviceIntakeEntity entity = session1.find(DeviceIntakeEntity.class, repairId);
-            return entity != null;
-        }
-    }
-
-    public boolean deleteDeviceIntake(String repairId) {
-        Transaction transaction = null;
-        try (Session session1 = HibernateUtil.getSession()) {
-            transaction = session1.beginTransaction();
-
-            String hql = "DELETE FROM DeviceIntakeEntity d WHERE d.repairId = :repairId";
-            int rows = session1.createMutationQuery(hql)
-                    .setParameter("repairId", repairId)
-                    .executeUpdate();
-
-            transaction.commit();
-            return rows > 0;
-        } catch (Exception e) {
-            if (transaction != null && transaction.getStatus().canRollback()) {
-                transaction.rollback();
-            }
-            e.printStackTrace();
-            return false;
-        }
-    }
-
-    public static DeviceIntakeEntity getDeleteDeviceIntakeDetails(String repairId) {
-        try (Session session1 = HibernateUtil.getSession()) {
-            return session1.createQuery("FROM DeviceIntakeEntity d WHERE d.repairId = :repairId", DeviceIntakeEntity.class)
-                    .setParameter("repairId", repairId)
-                    .uniqueResult();
-        }
-    }
-
-    public List<DeviceIntakeEntity> search(String searchText) {
-        String pattern = "%" + (searchText == null ? "" : searchText.trim().toLowerCase()) + "%";
-        try (Session session1 = HibernateUtil.getSession()) {
-            return session1.createQuery(
-                            "FROM DeviceIntakeEntity d WHERE " +
-                                    "LOWER(d.repairId) LIKE :search OR " +
-                                    "LOWER(d.customerId) LIKE :search OR " +
-                                    "LOWER(d.deviceType) LIKE :search OR " +
-                                    "LOWER(d.brand) LIKE :search OR " +
-                                    "LOWER(d.model) LIKE :search OR " +
-                                    "LOWER(d.serialNumber) LIKE :search OR " +
-                                    "LOWER(d.Technician) LIKE :search OR " +
-                                    "LOWER(d.reportFalt) LIKE :search",
-                            DeviceIntakeEntity.class
-                    )
-                    .setParameter("search", pattern)
-                    .getResultList();
-        } catch (Exception e) {
-            e.printStackTrace();
-            return Collections.emptyList();
         }
     }
 }

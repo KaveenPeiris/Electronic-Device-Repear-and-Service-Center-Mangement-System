@@ -3,6 +3,7 @@ package Model.dto;
 import java.time.LocalDate;
 
 public class DeviceIntakeDTO {
+
     private String repairId;
     private String customerId;
     private String deviceType;
@@ -15,8 +16,23 @@ public class DeviceIntakeDTO {
     private double estLKR;
     private String reportFalt;
 
-    public DeviceIntakeDTO(String repairId, String customerId, String deviceType, String brand, String model, String serialNumber, LocalDate revciveDate, LocalDate estDate, String technician, double estLKR, String reportFalt) {
+    public DeviceIntakeDTO() {
+    }
 
+    public DeviceIntakeDTO(String repairId, String customerId, String deviceType, String brand,
+                           String model, String serialNumber, LocalDate revciveDate,
+                           LocalDate estDate, String technician, double estLKR, String reportFalt) {
+        this.repairId = repairId;
+        this.customerId = customerId;
+        this.deviceType = deviceType;
+        this.brand = brand;
+        this.model = model;
+        this.serialNumber = serialNumber;
+        this.revciveDate = revciveDate;
+        this.estDate = estDate;
+        this.Technician = technician;
+        this.estLKR = estLKR;
+        this.reportFalt = reportFalt;
     }
 
     public String getRepairId() {
@@ -88,7 +104,7 @@ public class DeviceIntakeDTO {
     }
 
     public void setTechnician(String technician) {
-        Technician = technician;
+        this.Technician = technician;
     }
 
     public double getEstLKR() {
@@ -109,7 +125,7 @@ public class DeviceIntakeDTO {
 
     @Override
     public String toString() {
-        return "DeviceIntakeEntity{" +
+        return "DeviceIntakeDTO{" +
                 "repairId='" + repairId + '\'' +
                 ", customerId='" + customerId + '\'' +
                 ", deviceType='" + deviceType + '\'' +
