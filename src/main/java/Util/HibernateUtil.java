@@ -2,6 +2,7 @@ package Util;
 
 import Model.entity.CustomerEntity;
 import Model.entity.DeviceIntakeEntity;
+import Model.entity.TechnicianEntity;
 import Model.entity.UserEntity;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -17,6 +18,7 @@ public class HibernateUtil {
             configuration.addAnnotatedClass(UserEntity.class);
             configuration.addAnnotatedClass(CustomerEntity.class);
             configuration.addAnnotatedClasses(DeviceIntakeEntity.class);
+            configuration.addAnnotatedClasses(TechnicianEntity.class);
             return configuration.buildSessionFactory();
         } catch (Throwable ex) {
             System.err.println("SessionFactory creation failed: " + ex);
