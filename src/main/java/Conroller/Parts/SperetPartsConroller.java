@@ -21,6 +21,8 @@ import scene.SceneManager;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import static org.hibernate.boot.models.xml.internal.XmlAnnotationHelper.applyFilters;
+
 public class SperetPartsConroller {
 
     @FXML
@@ -148,6 +150,18 @@ public class SperetPartsConroller {
         setupSerchAndFilter();
         loadSparePartsTable();
         handleGeneratePartId(null);
+    }
+
+    private void loadSparePartsTable() {
+    }
+
+    private void setupSerchAndFilter() {
+        filteredPartsList = new FilteredList<>(masterPartsList, p -> true);
+        tblSpareParts.setItems(filteredPartsList);
+
+        if (txtSearch !=null){
+            txtSearch.textProperty().addListener((obs,oldVal,newVal)-> applyFilters());
+        }
     }
 
     private void setupTableSelectionListener() {
