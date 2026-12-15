@@ -354,6 +354,7 @@ public class SperetPartsConroller {
 
     @FXML
     void handleFilterLowStock(ActionEvent event) {
+        applyFilters();
 
     }
 
