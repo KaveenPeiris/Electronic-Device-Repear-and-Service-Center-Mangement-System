@@ -150,6 +150,24 @@ public class SperetPartsConroller {
         handleGeneratePartId(null);
     }
 
+    private void setupTableSelectionListener() {
+        tblSpareParts.getSelectionModel().selectedItemProperty().addListener(obs, oldSelection , selected)->{
+            if(selected != null){
+                txtPartId.setText(selected.getPartId());
+                if(lblPartBadge !=null){
+                    lblPartBadge.setText(selected.getPartId);
+                }
+                txtPartName.setText(selected.getPartName());
+                cmbCategory.setValue(selected.getCategory());
+                txtCompatibleDevice.setText(selected.getCompatibleDevice());
+                textUnitPrice.setText(String.valueOf(selected.getUnitPrice()));
+                txtStockQty.setText(String.valueOf(selected.getStockQuantity()));
+                txtReorderLevel.setText(String.valueOf(selected.getRecorderLevel()));
+                txtRestockQty.setText(String.valueOf(selected.getRestockQty()));
+            }
+        }
+    }
+
     private void setupTableColumns() {
         colPartId.setCellFactory(new PropertyValueFactory<>("partId"));
         colPartName.setCellFactory(new PropertyValueFactory<>("partName"));
