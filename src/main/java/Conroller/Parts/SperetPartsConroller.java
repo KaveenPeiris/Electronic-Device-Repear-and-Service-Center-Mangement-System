@@ -414,7 +414,38 @@ public class SperetPartsConroller {
 
     @FXML
     void handleRestockPart(ActionEvent event) {
+        SparepartDTO selected = tblSpareParts.getSelectionModel().getSelectedItem();
+        if (selected == null){
+            showAlert(Alert.AlertType.ERROR,"Please select a spare part from the table to restock");
+            return;
 
+
+        }
+        int addQty;
+        try{
+            addQty = Integer.parseInt(txtRestockQty.getText().trim());
+
+        }catch (Exception e){
+            showAlert(Alert.AlertType.ERROR,"Please enter a valid numeric value for Restock Qty.");
+            return;
+        }
+        if (addQty <= 0){
+            showAlert(Alert.AlertType.WARNING,"Restock Qty must be greater than 0.");
+            return;
+
+        }
+        selected.setStockQuantity(selected.getStockQuantity() + addQty);
+        selected.getRestockQty(addQty);
+
+        boolean isUpdated = sparepartRepository.updateSparePart(selected);
+        if (isUpdated){
+            showAlert(Alert.AlertType.INFORMATION,selected.getPartId() + " stock updated by  + addQty + .");
+            loadSparePartsTable();
+            handleClearForm(null);
+
+        }else {
+            showAlert(Alert.AlertType.ERROR,"Failed to update stock.");
+        }
     }
 
     @FXML
