@@ -2,10 +2,13 @@ package Conroller.Parts;
 
 import Model.dto.PartsAllocationDTO;
 import Repository.PartsAllocationRepository;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -100,33 +103,73 @@ public class PartsAllocationController {
     private TextField txtSearch;
 
     @FXML
-    void handleAddCustomer(ActionEvent event) {
+    private ComboBox<String> cmbActiveRepair;
 
+    @FXML
+    private ComboBox<String> cmbSparePart;
+
+    @FXML
+    private TextField txtRequestedQty;
+
+    @FXML
+    private Label lblAvailableStock;
+
+    @FXML
+    private Label lblUnitPrice;
+
+    @FXML
+    private Label lblLineTotalPreview;
+
+    @FXML
+    private Label lblTotalPartsCost;
+
+    @FXML
+    private Label lblHeaderTotalCost;
+
+    @FXML
+    private Label lblAllocatedCount;
+
+    @FXML
+    private TableView<PartsAllocationDTO> tblAllocatedParts;
+
+    private final PartsAllocationRepository partsAllocationRepository = new PartsAllocationRepository();
+    private final ObservableList<PartsAllocationDTO> allocationList = FXCollections.observableArrayList();
+
+    private double currentUnitPrice = 0.0;
+    private int currentAvailableStock = 0;
+
+    @FXML
+    void handleAddCustomer(ActionEvent event) {
     }
 
     @FXML
     void handleAutoGenerateId(ActionEvent event) {
-
     }
 
     @FXML
     void handleClearForm(ActionEvent event) {
-        if(cmbSparePart != null)cmbSparePart.getSelectionModel().clearSelection();
-        if (txtRequestedQty != null) txtRequestedQty.clear();
-        crrentUnitPrice = 0.0;
-        crrentAvailableStock = 0;
+        if (cmbSparePart != null) {
+            cmbSparePart.getSelectionModel().clearSelection();
+        }
+        if (txtRequestedQty != null) {
+            txtRequestedQty.clear();
+        }
+        currentUnitPrice = 0.0;
+        currentAvailableStock = 0;
 
-        if (lblAvailableStock !=null) lblAvailbleStock.setText("0 units");
-        if(lblUnitPrice !=null) lblUnitPrice.setText("LKR 0.00");
-        if (lblLineTotalPreview !=null) lblTotalPreview.setText("LKR 0.00");
-
+        if (lblAvailableStock != null) {
+            lblAvailableStock.setText("0 units");
+        }
+        if (lblUnitPrice != null) {
+            lblUnitPrice.setText("LKR 0.00");
+        }
+        if (lblLineTotalPreview != null) {
+            lblLineTotalPreview.setText("LKR 0.00");
+        }
     }
-
-
 
     @FXML
     void handleDeleteCustomer(ActionEvent event) {
-
     }
 
     @FXML
@@ -181,78 +224,141 @@ public class PartsAllocationController {
 
     @FXML
     void handleUpdateCustomer(ActionEvent event) {
-
     }
 
     public void handleSelectRepair(ActionEvent actionEvent) {
         loadAllocatedPartsForSelectedRepair();
-
     }
 
     public void handleSelectPart(ActionEvent actionEvent) {
+        updateLineTotalPreview();
     }
 
     public void handleAddPartAllocation(ActionEvent actionEvent) {
         String selectedRepair = (cmbActiveRepair != null) ? cmbActiveRepair.getValue() : null;
-        String selectedPart = (cmbSparePart !=null) ? cmbSparePart.getValue() : null;
+        String selectedPart = (cmbSparePart != null) ? cmbSparePart.getValue() : null;
 
-        (selectedRepair == null || selectedRepair.isBlank()){
-            showAlert(Alert.AlertType.WARNING,"Validation","Please select an active repair.");
+        if (selectedRepair == null || selectedRepair.isBlank()) {
+            showAlert(Alert.AlertType.WARNING, "Validation", "Please select an active repair.");
             return;
         }
-        if (selectedRepair == null || selectedRepair.isBlank()){
-            showAlert(Alert.AlertType.WARNING,"Validation","Please select a spare part.");
+        if (selectedPart == null || selectedPart.isBlank()) {
+            showAlert(Alert.AlertType.WARNING, "Validation", "Please select a spare part.");
             return;
         }
+
         int requestedQty;
-
         try {
-            requestedQty = Integer.parseInt(txtRequestQty.getText().trim());
-            if (requestedQty > currentAvailableStock){
-                showAlert(Alert.AlertType.WARNING,"Insufficent Stock" , "Requested quantity exceeds available stock.");
+            if (txtRequestedQty == null || txtRequestedQty.getText() == null) {
+                showAlert(Alert.AlertType.WARNING, "Validation", "Please enter a valid number for quantity.");
                 return;
             }
-            String repairId = selectedRepair.split("")[0].trim();
-            String partId = selectedPart.split("")[0].trim();
-
-            PartsAllocationDTO dto = new PartsAllocationDTO();
-            dto.setRepairId(repairId);
-            dto.setPartId(partId);
-            dto.setQuantity(requestedQty);
-
-            boolean success = PartsAllocationRepository.allocatePart(dto);
-            if (success){
-                showAlert(Alert.AlertType.INFORMATION,"Success","Spare part allocated and stock updated.");
-                loadAllocatedPartsForSelectedRepair();
-                loadSpareParts();
-                txtRequestQty.clear();
-                updateLineTotalPreview();
-            }else {
-                showAlert(Alert.AlertType.ERROR,"Faild","Could not allocate spare part.");
+            requestedQty = Integer.parseInt(txtRequestedQty.getText().trim());
+            if (requestedQty <= 0) {
+                showAlert(Alert.AlertType.WARNING, "Validation", "Quantity must be greater than 0.");
+                return;
             }
+        } catch (NumberFormatException e) {
+            showAlert(Alert.AlertType.WARNING, "Validation", "Please enter a valid number for quantity.");
+            return;
         }
 
+        if (requestedQty > currentAvailableStock) {
+            showAlert(Alert.AlertType.WARNING, "Insufficient Stock", "Requested quantity exceeds available stock.");
+            return;
+        }
 
+        String repairId = selectedRepair.split(" ")[0].trim();
+        String partId = selectedPart.split(" ")[0].trim();
+
+        PartsAllocationDTO dto = new PartsAllocationDTO();
+        dto.setRepairId(repairId);
+        dto.setPartId(partId);
+        dto.setQuantity(requestedQty);
+
+        boolean success = partsAllocationRepository.allocatePart(dto);
+        if (success) {
+            showAlert(Alert.AlertType.INFORMATION, "Success", "Spare part allocated and stock updated.");
+            loadAllocatedPartsForSelectedRepair();
+            loadSpareParts();
+            if (txtRequestedQty != null) {
+                txtRequestedQty.clear();
+            }
+            updateLineTotalPreview();
+        } else {
+            showAlert(Alert.AlertType.ERROR, "Failed", "Could not allocate spare part.");
+        }
     }
 
     public void handleRemoveAllocation(ActionEvent actionEvent) {
-        if (tblAllocatedParts == null) return;
+        if (tblAllocatedParts == null) {
+            return;
+        }
         PartsAllocationDTO selected = tblAllocatedParts.getSelectionModel().getSelectedItem();
-        return;
-    }
-    boolean removed = PartsAllocationRepository.removeAllocation(selected.getAllocationId());
-        if(removed){
-            showAlert(Alert.AlertType.INFORMATION,"Removed","Allocation removed and stock restored.");
+        if (selected == null) {
+            showAlert(Alert.AlertType.WARNING, "Selection Required", "Please select an allocated part row to remove.");
+            return;
+        }
 
-    }  else {
-            showAlert(Alert.AlertType.ERROR,"Faild","Could not remove selected allocation.");
+        boolean removed = partsAllocationRepository.removeAllocation(selected.getAllocationId());
+        if (removed) {
+            showAlert(Alert.AlertType.INFORMATION, "Removed", "Allocation removed and stock restored.");
+            loadAllocatedPartsForSelectedRepair();
+            loadSpareParts();
+        } else {
+            showAlert(Alert.AlertType.ERROR, "Failed", "Could not remove selected allocation.");
+        }
     }
-   private void showAlert(Alert.AlertType,String title,String message){
-            Alert alert = new Alert(type);
-            alert.setTitle(title);
-            alert.setHeaderText(null);
-            alert.setContentText(message);
-            alert.showAndWait();
-   }
 
+    private void loadAllocatedPartsForSelectedRepair() {
+        String selectedRepair = (cmbActiveRepair != null) ? cmbActiveRepair.getValue() : null;
+        if (selectedRepair == null || selectedRepair.isBlank()) {
+            allocationList.clear();
+            updateTotals();
+            return;
+        }
+        String repairId = selectedRepair.split(" ")[0].trim();
+        allocationList.setAll(partsAllocationRepository.getAllocationByRepairId(repairId));
+        updateTotals();
+    }
+
+    private void loadSpareParts() {
+    }
+
+    private void updateLineTotalPreview() {
+        if (lblLineTotalPreview == null || txtRequestedQty == null) {
+            return;
+        }
+        try {
+            int qty = Integer.parseInt(txtRequestedQty.getText().trim());
+            lblLineTotalPreview.setText(qty > 0 ? String.format("LKR %.2f", currentUnitPrice * qty) : "LKR 0.00");
+        } catch (NumberFormatException e) {
+            lblLineTotalPreview.setText("LKR 0.00");
+        }
+    }
+
+    private void updateTotals() {
+        double total = 0.0;
+        for (PartsAllocationDTO item : allocationList) {
+            total += item.getLineTotal();
+        }
+        String formatted = String.format("LKR %.2f", total);
+        if (lblTotalPartsCost != null) {
+            lblTotalPartsCost.setText(formatted);
+        }
+        if (lblHeaderTotalCost != null) {
+            lblHeaderTotalCost.setText("Parts Total: " + formatted);
+        }
+        if (lblAllocatedCount != null) {
+            lblAllocatedCount.setText(allocationList.size() + " Item(s)");
+        }
+    }
+
+    private void showAlert(Alert.AlertType type, String title, String message) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
 }
