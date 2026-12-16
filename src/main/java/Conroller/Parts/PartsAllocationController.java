@@ -226,5 +226,16 @@ public class PartsAllocationController {
     }
 
     public void handleRemoveAllocation(ActionEvent actionEvent) {
+        if (tblAllocatedParts == null) return;
+        PartsAllocationDTO selected = tblAllocatedParts.getSelectionModel().getSelectedItem();
+        return;
     }
+    boolean removed = PartsAllocationRepository.removeAllocation(selected.getAllocationId());
+        if(removed){
+            showAlert(Alert.AlertType.INFORMATION,"Removed","Allocation removed and stock restored.");
+
+    }  else {
+            showAlert(Alert.AlertType.ERROR,"Faild","Could not remove selected allocation.");
+    }
+
 }
