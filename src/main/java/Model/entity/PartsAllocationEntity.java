@@ -47,4 +47,10 @@ public class PartsAllocationEntity {
                 ", lineTotal=" + lineTotal +
                 '}';
     }
+
+    public void setPartId(String partId) {
+    }
+
+    public void setRepairId(String trim) {
+    }
 }
