@@ -111,8 +111,18 @@ public class PartsAllocationController {
 
     @FXML
     void handleClearForm(ActionEvent event) {
+        if(cmbSparePart != null)cmbSparePart.getSelectionModel().clearSelection();
+        if (txtRequestedQty != null) txtRequestedQty.clear();
+        crrentUnitPrice = 0.0;
+        crrentAvailableStock = 0;
+
+        if (lblAvailableStock !=null) lblAvailbleStock.setText("0 units");
+        if(lblUnitPrice !=null) lblUnitPrice.setText("LKR 0.00");
+        if (lblLineTotalPreview !=null) lblTotalPreview.setText("LKR 0.00");
 
     }
+
+
 
     @FXML
     void handleDeleteCustomer(ActionEvent event) {
