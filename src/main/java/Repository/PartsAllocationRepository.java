@@ -7,6 +7,7 @@ import Util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -97,10 +98,50 @@ public class PartsAllocationRepository {
     }
 
     public List<PartsAllocationDTO> getAllocationByRepairId() {
-        return Collections.emptyList();
+        if (repairId = null || repairId.isBlank()){
+            return Collections.emptyList();
+        }
+        try (Session session1 = HibernateUtil.getSession()){
+            List<PartsAllocationEntity> entities = session1.createQuery(
+                            "FROM PartsAllocationEntity a WHERE a.repairdId = :repairdId OREDR BY a.alloctionId ACS",
+                            PartsAllocationEntity.class
+                    )
+                    .setParameterList("repairId",repairId.trim())
+                    .getResultList();
+
+            List<PartsAllocationDTO>list = new ArrayList<>();
+            for (PartsAllocationEntity a : entities){
+                SparepartsEntity spareparts = session1.get(SparepartsEntity.class,a.getAllocationId());
+                String partName = (spareparts !=null)? spareparts.getPartName() : "Unknow Part";
+
+                list.add(new PartsAllocationDTO(
+                        a.getAllocationId(),
+                        a.getRepairId(),
+                        a.getPartId(),
+                        a.getRecordedPrice(),
+                        a.getQuantity(),
+                        a.getLineTotal()
+                ));
+
+            }
+            return list;
+
+        }catch (Exception e){
+            e.printStackTrace();
+            return Collections.emptyList();
+        }
     }
 
     public String generateAllocationId() {
-        return "";
+        try (Session session1 = HibernateUtil.getSession()){
+            String lastId = session1.createQuery(
+                    "SELECT a.allocationId FROM PartsAllocationEntity a ORDER BY a.allocationId DESC",
+                        String.class
+            )
+                    .setMaxResults(1)
+                    .uniqueResult();
+        }
+        i
+
     }
 }
