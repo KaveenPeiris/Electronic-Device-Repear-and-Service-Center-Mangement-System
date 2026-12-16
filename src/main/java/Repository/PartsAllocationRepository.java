@@ -62,7 +62,38 @@ public class PartsAllocationRepository {
     }
 
     public boolean removeAllocation() {
-        return false;
+        if (generateAllocationId() == null || generateAllocationId().isBlank()) {
+            return false;
+        }
+        Transaction transaction = null;
+
+        try (Session session1 = HibernateUtil.getSession()){
+            transaction = session1.beginTransaction();
+
+            PartsAllocationEntity allocation = session1.get(PartsAllocationEntity.class,generateAllocationId().trim());
+            if (allocation == null){
+                return false;
+            }
+            SparepartsEntity spareparts = session1.get(SparepartsEntity.class,allocation.getPartId());
+            if (spareparts != null){
+                spareparts.setStockQuantity(spareparts.getStockQuantity() + allocation.getQuantity());
+                session1.merge(spareparts);
+            }
+            session1.remove(allocation);
+            transaction.commit();
+            return true;
+        }catch (Exception e){
+            try {
+                if (transaction != null && transaction.isActive()){
+
+                }
+            }catch (Exception rollbackEx){
+                rollbackEx.printStackTrace();
+            }
+            System.err.println("Error Removing Allocation" + e.getMessage());
+            e.printStackTrace();
+            return false;
+        }
     }
 
     public List<PartsAllocationDTO> getAllocationByRepairId() {
