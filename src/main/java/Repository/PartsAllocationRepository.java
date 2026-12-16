@@ -62,33 +62,33 @@ public class PartsAllocationRepository {
         }
     }
 
-    public boolean removeAllocation() {
-        if (generateAllocationId() == null || generateAllocationId().isBlank()) {
+    public boolean removeAllocation(String allocationId) {
+        if (allocationId == null || allocationId.isBlank()) {
             return false;
         }
         Transaction transaction = null;
 
-        try (Session session1 = HibernateUtil.getSession()){
+        try (Session session1 = HibernateUtil.getSession()) {
             transaction = session1.beginTransaction();
 
-            PartsAllocationEntity allocation = session1.get(PartsAllocationEntity.class,generateAllocationId().trim());
-            if (allocation == null){
+            PartsAllocationEntity allocation = session1.get(PartsAllocationEntity.class, allocationId.trim());
+            if (allocation == null) {
                 return false;
             }
-            SparepartsEntity spareparts = session1.get(SparepartsEntity.class,allocation.getPartId());
-            if (spareparts != null){
+            SparepartsEntity spareparts = session1.get(SparepartsEntity.class, allocation.getPartId());
+            if (spareparts != null) {
                 spareparts.setStockQuantity(spareparts.getStockQuantity() + allocation.getQuantity());
                 session1.merge(spareparts);
             }
             session1.remove(allocation);
             transaction.commit();
             return true;
-        }catch (Exception e){
+        } catch (Exception e) {
             try {
-                if (transaction != null && transaction.isActive()){
-
+                if (transaction != null && transaction.isActive()) {
+                    transaction.rollback();
                 }
-            }catch (Exception rollbackEx){
+            } catch (Exception rollbackEx) {
                 rollbackEx.printStackTrace();
             }
             System.err.println("Error Removing Allocation" + e.getMessage());
@@ -97,61 +97,59 @@ public class PartsAllocationRepository {
         }
     }
 
-    public List<PartsAllocationDTO> getAllocationByRepairId() {
-        if (repairId = null || repairId.isBlank()){
+    public List<PartsAllocationDTO> getAllocationByRepairId(String repairId) {
+        if (repairId == null || repairId.isBlank()) {
             return Collections.emptyList();
         }
-        try (Session session1 = HibernateUtil.getSession()){
+        try (Session session1 = HibernateUtil.getSession()) {
             List<PartsAllocationEntity> entities = session1.createQuery(
-                            "FROM PartsAllocationEntity a WHERE a.repairdId = :repairdId OREDR BY a.alloctionId ACS",
+                            "FROM PartsAllocationEntity a WHERE a.repairId = :repairId ORDER BY a.allocationId ASC",
                             PartsAllocationEntity.class
                     )
-                    .setParameterList("repairId",repairId.trim())
+                    .setParameter("repairId", repairId.trim())
                     .getResultList();
 
-            List<PartsAllocationDTO>list = new ArrayList<>();
-            for (PartsAllocationEntity a : entities){
-                SparepartsEntity spareparts = session1.get(SparepartsEntity.class,a.getAllocationId());
-                String partName = (spareparts !=null)? spareparts.getPartName() : "Unknow Part";
+            List<PartsAllocationDTO> list = new ArrayList<>();
+            for (PartsAllocationEntity a : entities) {
+                SparepartsEntity spareparts = session1.get(SparepartsEntity.class, a.getPartId());
+                String partName = (spareparts != null) ? spareparts.getPartName() : "Unknow Part";
 
                 list.add(new PartsAllocationDTO(
                         a.getAllocationId(),
                         a.getRepairId(),
                         a.getPartId(),
+                        partName,
                         a.getRecordedPrice(),
                         a.getQuantity(),
                         a.getLineTotal()
                 ));
-
             }
             return list;
 
-        }catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
             return Collections.emptyList();
         }
     }
 
     public String generateAllocationId() {
-        try (Session session1 = HibernateUtil.getSession()){
+        try (Session session1 = HibernateUtil.getSession()) {
             String lastId = session1.createQuery(
-                    "SELECT a.allocationId FROM PartsAllocationEntity a ORDER BY a.allocationId DESC",
-                        String.class
-            )
+                            "SELECT a.allocationId FROM PartsAllocationEntity a ORDER BY a.allocationId DESC",
+                            String.class
+                    )
                     .setMaxResults(1)
                     .uniqueResult();
-        }
-        if (lastId == null || !lastId.matches("AL\\d+")){
+
+            if (lastId == null || !lastId.matches("AL\\d+")) {
+                return "AL001";
+            }
+
+            int number = Integer.parseInt(lastId.substring(2));
+            return String.format("AL%03d", number + 1);
+        } catch (Exception e) {
+            e.printStackTrace();
             return "AL001";
         }
-
-        int number = Integer.parseInt(lastId.substring(2));
-        return String.format("AL%03",number +1);
-
-    }catch(Exception e){
-        e.printStackTrace();
-        return "AL001";
-        }
-
     }
 }
