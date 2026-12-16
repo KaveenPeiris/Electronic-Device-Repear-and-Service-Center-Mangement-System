@@ -247,5 +247,12 @@ public class PartsAllocationController {
     }  else {
             showAlert(Alert.AlertType.ERROR,"Faild","Could not remove selected allocation.");
     }
+   private void showAlert(Alert.AlertType,String title,String message){
+            Alert alert = new Alert(type);
+            alert.setTitle(title);
+            alert.setHeaderText(null);
+            alert.setContentText(message);
+            alert.showAndWait();
+   }
 
 }
