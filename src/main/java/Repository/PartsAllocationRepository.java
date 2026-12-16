@@ -141,7 +141,17 @@ public class PartsAllocationRepository {
                     .setMaxResults(1)
                     .uniqueResult();
         }
-        i
+        if (lastId == null || !lastId.matches("AL\\d+")){
+            return "AL001";
+        }
+
+        int number = Integer.parseInt(lastId.substring(2));
+        return String.format("AL%03",number +1);
+
+    }catch(Exception e){
+        e.printStackTrace();
+        return "AL001";
+        }
 
     }
 }
