@@ -6,6 +6,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -14,9 +15,13 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import scene.SceneManager;
 
-public class PartsAllocationController {
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class PartsAllocationController implements Initializable {
 
     @FXML
     private Button btnAddCustomer;
@@ -132,11 +137,83 @@ public class PartsAllocationController {
     @FXML
     private TableView<PartsAllocationDTO> tblAllocatedParts;
 
+    @FXML
+    private TableColumn<PartsAllocationDTO, String> colAllocationId;
+
+    @FXML
+    private TableColumn<PartsAllocationDTO, String> colPartId;
+
+    @FXML
+    private TableColumn<PartsAllocationDTO, String> colPartName;
+
+    @FXML
+    private TableColumn<PartsAllocationDTO, Double> colUnitPrice;
+
+    @FXML
+    private TableColumn<PartsAllocationDTO, Integer> colQuantity;
+
+    @FXML
+    private TableColumn<PartsAllocationDTO, Double> colLineTotal;
+
     private final PartsAllocationRepository partsAllocationRepository = new PartsAllocationRepository();
     private final ObservableList<PartsAllocationDTO> allocationList = FXCollections.observableArrayList();
 
     private double currentUnitPrice = 0.0;
     private int currentAvailableStock = 0;
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        setupTableColumns();
+        setupQtyListener();
+        loadActiveRepairs();
+        loadSpareParts();
+    }
+
+    private void setupTableColumns() {
+        if (colAllocationId != null) {
+            colAllocationId.setCellValueFactory(new PropertyValueFactory<>("allocationId"));
+        }
+        if (colPartId != null) {
+            colPartId.setCellValueFactory(new PropertyValueFactory<>("partId"));
+        }
+        if (colPartName != null) {
+            colPartName.setCellValueFactory(new PropertyValueFactory<>("partName"));
+        }
+        if (colUnitPrice != null) {
+            colUnitPrice.setCellValueFactory(new PropertyValueFactory<>("recordedPrice"));
+        }
+        if (colQuantity != null) {
+            colQuantity.setCellValueFactory(new PropertyValueFactory<>("quantity"));
+        }
+        if (colLineTotal != null) {
+            colLineTotal.setCellValueFactory(new PropertyValueFactory<>("lineTotal"));
+        }
+        if (tblAllocatedParts != null) {
+            tblAllocatedParts.setItems(allocationList);
+        }
+    }
+
+    private void setupQtyListener() {
+        if (txtRequestedQty != null) {
+            txtRequestedQty.textProperty().addListener((obs, oldVal, newVal) -> updateLineTotalPreview());
+        }
+    }
+
+    private void loadActiveRepairs() {
+        if (cmbActiveRepair == null) {
+            return;
+        }
+        ObservableList<String> repairs = FXCollections.observableArrayList();
+        cmbActiveRepair.setItems(repairs);
+    }
+
+    private void loadSpareParts() {
+        if (cmbSparePart == null) {
+            return;
+        }
+        ObservableList<String> parts = FXCollections.observableArrayList();
+        cmbSparePart.setItems(parts);
+    }
 
     @FXML
     void handleAddCustomer(ActionEvent event) {
@@ -231,6 +308,19 @@ public class PartsAllocationController {
     }
 
     public void handleSelectPart(ActionEvent actionEvent) {
+        String selectedPart = (cmbSparePart != null) ? cmbSparePart.getValue() : null;
+        if (selectedPart == null || selectedPart.isBlank()) {
+            currentUnitPrice = 0.0;
+            currentAvailableStock = 0;
+            if (lblAvailableStock != null) {
+                lblAvailableStock.setText("0 units");
+            }
+            if (lblUnitPrice != null) {
+                lblUnitPrice.setText("LKR 0.00");
+            }
+            updateLineTotalPreview();
+            return;
+        }
         updateLineTotalPreview();
     }
 
@@ -321,9 +411,6 @@ public class PartsAllocationController {
         String repairId = selectedRepair.split(" ")[0].trim();
         allocationList.setAll(partsAllocationRepository.getAllocationByRepairId(repairId));
         updateTotals();
-    }
-
-    private void loadSpareParts() {
     }
 
     private void updateLineTotalPreview() {
