@@ -21,6 +21,9 @@ public class PartsAllocationDTO {
     private int quantity;
     private double lineTotal;
 
+    public PartsAllocationDTO() {
+
+    }
 
 
     public String getRepairId() {

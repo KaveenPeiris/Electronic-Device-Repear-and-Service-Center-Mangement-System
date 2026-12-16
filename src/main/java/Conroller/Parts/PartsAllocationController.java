@@ -296,7 +296,8 @@ public class PartsAllocationController {
         }
         PartsAllocationDTO selected = tblAllocatedParts.getSelectionModel().getSelectedItem();
         if (selected == null) {
-            showAlert(Alert.AlertType.WARNING, "Selection Required", "Please select an allocated part row to remove.");
+            showAlert(Alert.AlertType.WARNING, "Selection Required", "Please select an allocated " +
+                    "part row to remove.");
             return;
         }
 
