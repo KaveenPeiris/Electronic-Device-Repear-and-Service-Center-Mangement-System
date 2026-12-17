@@ -3,6 +3,7 @@ package Repository;
 import Model.entity.RepairEntity;
 import Util.HibernateUtil;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -28,5 +29,38 @@ public class RepairRepository {
             return Collections.emptyList();
         }
     }
-public
+public RepairEntity getRepairById(){
+  if (repairId == null || repairId.isBlank()){
+      return null;
+  }
+  try (Session session1 = HibernateUtil.getSession()){
+      return session1.get(RepairEntity.class,repairId.trim());
+  }catch (Exception e){
+      e.printStackTrace();
+      return null;
+  }
+}
+public boolean saveRepair() {
+    if (repair == null || getRepairById() == null || getRepairById().isBlank()) {
+        return false;
+    }
+    Transaction transaction = null;
+    try (Session session1 = HibernateUtil.getSession()){
+        transaction = session1.beginTransaction();
+        session1.persist(repair);
+        transaction.commit();
+        return true;
+    }catch (Exception e){
+        if (transaction != null && transaction.isActive()){
+            try {
+                transaction.rollback();
+            }catch (Exception rollbackEx){
+                rollbackEx.printStackTrace();
+            }
+        }
+        e.printStackTrace();
+        return false;
+    }
+
+}
 }
