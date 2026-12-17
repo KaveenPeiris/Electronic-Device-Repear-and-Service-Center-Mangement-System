@@ -1,9 +1,15 @@
 package Model.entity;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
 import java.time.LocalDate;
 
+@Entity
+@Table(name="Repair")
 public class RepairEntity {
-
+@Id
     private String repairId;
     private String customerName;
     private String deviceInfo;
@@ -15,22 +21,6 @@ public class RepairEntity {
     private double serviceCharge;
     private String diagnosisDetails;
     private String technicianNotes;
-
-    public RepairEntity(String repairId, String customerName, String deviceInfo, String reportFault,
-                        String technician, LocalDate receiveDate, LocalDate estDate, String status,
-                        double serviceCharge, String diagnosisDetails, String technicianNotes) {
-        this.repairId = repairId;
-        this.customerName = customerName;
-        this.deviceInfo = deviceInfo;
-        this.reportFault = reportFault;
-        this.technician = technician;
-        this.receiveDate = receiveDate;
-        this.estDate = estDate;
-        this.status = status;
-        this.serviceCharge = serviceCharge;
-        this.diagnosisDetails = diagnosisDetails;
-        this.technicianNotes = technicianNotes;
-    }
 
     public String getRepairId() {
         return repairId;
