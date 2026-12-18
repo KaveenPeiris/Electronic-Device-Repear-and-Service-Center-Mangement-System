@@ -17,93 +17,137 @@ public class RepairRepository {
             "In Progress"
     );
 
-    public List<RepairEntity>getAllRepairs(){
-        try(Session session1 = HibernateUtil.getSession()) {
+    public List<RepairEntity> getAllRepairs() {
+        try (Session session1 = HibernateUtil.getSession()) {
             return session1.createQuery(
-                    "FROM RepairEntity r ODER BY r.repairId DESC",
-                    RepairEntity.class
-            )
+                            "FROM RepairEntity r ORDER BY r.repairId DESC",
+                            RepairEntity.class
+                    )
                     .getResultList();
-        }catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
             return Collections.emptyList();
         }
     }
-public RepairEntity getRepairById(){
-  if (repairId == null || repairId.isBlank()){
-      return null;
-  }
-  try (Session session1 = HibernateUtil.getSession()){
-      return session1.get(RepairEntity.class,repairId.trim());
-  }catch (Exception e){
-      e.printStackTrace();
-      return null;
-  }
-}
-public boolean saveRepair() {
-    if (repair == null || getRepairById() == null || getRepairById().isBlank()) {
-        return false;
-    }
-    Transaction transaction = null;
-    try (Session session1 = HibernateUtil.getSession()){
-        transaction = session1.beginTransaction();
-        session1.persist(repair);
-        transaction.commit();
-        return true;
-    }catch (Exception e){
-        if (transaction != null && transaction.isActive()){
-            try {
-                transaction.rollback();
-            }catch (Exception rollbackEx){
-                rollbackEx.printStackTrace();
-            }
+
+    public List<RepairEntity> getActiveRepairs() {
+        try (Session session1 = HibernateUtil.getSession()) {
+            return session1.createQuery(
+                            "FROM RepairEntity r WHERE r.status IN (:statuses) ORDER BY r.repairId ASC",
+                            RepairEntity.class
+                    )
+                    .setParameter("statuses", ACTIVE_STATUSES)
+                    .getResultList();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Collections.emptyList();
         }
-        e.printStackTrace();
-        return false;
     }
-    existing.setStatus(updateRepair.getStatus());
-    existing.setServiceCharge(updateRepair.getServiceCharge());
-    existing.setStatusTechnician(updateRepair.getTechnician());
-    existing.setStatusDiganosisDetails(updateRepair.getDiganosisDetails());
-    existing.setStatusTechnicainNots(updateRepair.getTechnicainNots());
-    existing.setStatusEstDate(updateRepair.getEstDate());
 
-    session.merge(existing);
-    transaction.commit();
-
-}catch(Exception e){
-        if (transaction != null && transaction.isActive()){
-            try {
-                transaction.rollback();
-            }catch (Exception rollbackEx){
-                rollbackEx.printStackTrace();
-            }
-
+    public RepairEntity getRepairById(String repairId) {
+        if (repairId == null || repairId.isBlank()) {
+            return null;
         }
-        e.printStackTrace();
-        return false;
+        try (Session session1 = HibernateUtil.getSession()) {
+            return session1.get(RepairEntity.class, repairId.trim());
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 
-    public boolean cancleRepair(String repairId){
-        if (repairId == null || repairId.isBlank()){
+    public boolean saveRepair(RepairEntity repair) {
+        if (repair == null || repair.getRepairId() == null || repair.getRepairId().isBlank()) {
             return false;
         }
         Transaction transaction = null;
-        try (Session session1 = HibernateUtil.getSession()){
-            transaction =- session1.beginTransaction();
-            RepairEntity existing = session1.get(RepairEntity.class,repairId.trim())
-
-            if (existing == null) {
+        try (Session session1 = HibernateUtil.getSession()) {
+            transaction = session1.beginTransaction();
+            session1.persist(repair);
+            transaction.commit();
+            return true;
+        } catch (Exception e) {
+            if (transaction != null && transaction.isActive()) {
                 try {
                     transaction.rollback();
-                }catch (Exception rollbackEx){
+                } catch (Exception rollbackEx) {
                     rollbackEx.printStackTrace();
                 }
-
             }
-        }
             e.printStackTrace();
             return false;
+        }
+    }
+
+    public boolean updateRepair(RepairEntity updatedRepair) {
+        if (updatedRepair == null || updatedRepair.getRepairId() == null || updatedRepair.getRepairId().isBlank()) {
+            return false;
+        }
+        Transaction transaction = null;
+        try (Session session1 = HibernateUtil.getSession()) {
+            transaction = session1.beginTransaction();
+            RepairEntity existing = session1.get(RepairEntity.class, updatedRepair.getRepairId().trim());
+
+            if (existing == null) {
+                if (transaction.isActive()) {
+                    transaction.rollback();
+                }
+                return false;
+            }
+
+            existing.setStatus(updatedRepair.getStatus());
+            existing.setServiceCharge(updatedRepair.getServiceCharge());
+            existing.setTechnician(updatedRepair.getTechnician());
+            existing.setDiagnosisDetails(updatedRepair.getDiagnosisDetails());
+            existing.setTechnicianNotes(updatedRepair.getTechnicianNotes());
+            existing.setEstDate(updatedRepair.getEstDate());
+
+            session1.merge(existing);
+            transaction.commit();
+            return true;
+        } catch (Exception e) {
+            if (transaction != null && transaction.isActive()) {
+                try {
+                    transaction.rollback();
+                } catch (Exception rollbackEx) {
+                    rollbackEx.printStackTrace();
+                }
+            }
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public boolean cancelRepair(String repairId) {
+        if (repairId == null || repairId.isBlank()) {
+            return false;
+        }
+        Transaction transaction = null;
+        try (Session session1 = HibernateUtil.getSession()) {
+            transaction = session1.beginTransaction();
+            RepairEntity existing = session1.get(RepairEntity.class, repairId.trim());
+
+            if (existing == null) {
+                if (transaction.isActive()) {
+                    transaction.rollback();
+                }
+                return false;
+            }
+
+            existing.setStatus("Cancelled");
+            session1.merge(existing);
+            transaction.commit();
+            return true;
+        } catch (Exception e) {
+            if (transaction != null && transaction.isActive()) {
+                try {
+                    transaction.rollback();
+                } catch (Exception rollbackEx) {
+                    rollbackEx.printStackTrace();
+                }
+            }
+            e.printStackTrace();
+            return false;
+        }
     }
 }
-
