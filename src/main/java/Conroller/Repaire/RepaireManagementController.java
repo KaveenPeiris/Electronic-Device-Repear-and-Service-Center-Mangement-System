@@ -129,7 +129,12 @@ public class RepaireManagementController {
         cmbActiveRepair.setItems(items);
     }
 
-
+    private String extractRepairId(String comboValue){
+        if (comboValue == null || comboValue.isBlank()){
+            return null;
+        }
+        return comboValue.contains("-") ? comboValue.split("-")[0].trim() : comboValue.trim();
+    }
 
 
 
