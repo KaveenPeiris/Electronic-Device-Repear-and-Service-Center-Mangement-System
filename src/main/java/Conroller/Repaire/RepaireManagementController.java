@@ -1,5 +1,9 @@
 package Conroller.Repaire;
 
+import Model.entity.RepairEntity;
+import Service.RepairService;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -9,6 +13,8 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import scene.SceneManager;
+
+import java.util.List;
 
 public class RepaireManagementController {
 
@@ -112,6 +118,19 @@ public class RepaireManagementController {
         loadActiveRepairs();
         clearRepairDetails();
     }
+
+    private void loadActiveRepairs(){
+        List<RepairEntity> activeRepairs = RepairService.getActiveRepairs();
+        ObservableList<String> items = FXCollections.observableArrayList();
+
+        for (RepairEntity repair : activeRepairs){
+            items.add(repair.getRepairId()+"-"+repair.getCustomerName()+"("+repair.getDeviceInfo() +")");
+        }
+        cmbActiveRepair.setItems(items);
+    }
+
+
+
 
 
 
