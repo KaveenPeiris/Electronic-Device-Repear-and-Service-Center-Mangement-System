@@ -5,5 +5,9 @@
         <property name="hibernate.connection.password">root</property>
         <property name="hibernate.hbm2ddl.auto">update</property>
         <property name="hibernate.show_sql">true</property>
+
+        <mapping class="Model.entity.RepairEntity"/>
+        <mapping class="Model.entity.DeviceIntakeEntity"/>
+        <mapping class="Model.entity.CustomerEntity"/>
     </session-factory>
 </hibernate-configuration>
