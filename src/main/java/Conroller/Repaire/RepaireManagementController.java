@@ -166,7 +166,11 @@ public class RepaireManagementController {
 
     @FXML
     void handleClearForm(ActionEvent event) {
-
+        cmbSparePart.getSelectionModel().clearSelection();
+        txtRequestedQty.clear();
+        lblAvailableStock.setText("-");
+        lblUnitPrice.setText("0.00");
+        lblLineTotalPreview.setText("0.00");
     }
 
     @FXML
@@ -252,6 +256,7 @@ public class RepaireManagementController {
     }
 
     public void handleCancelRepair(ActionEvent actionEvent) {
+
     }
 
     public void handleUpdateRepair(ActionEvent actionEvent) {
