@@ -206,6 +206,23 @@ public class RepaireManagementController {
 
     @FXML
     void handleSelectPart(ActionEvent event) {
+        String repairId = extractRepairId(cmbActiveRepair.getValue());
+        if (repairId == null) {
+            clearRepairDetails();
+            return;
+        }
+
+        selectedRepair = repairService.getRepairById(repairId);
+        if (selectedRepair != null) {
+            lblSelectedRepairLabel.setText(selectedRepair.getRepairId());
+            lblRepairDetails.setText("Customer: " + selectedRepair.getCustomerName()
+                    + " | Device: " + selectedRepair.getDeviceInfo()
+                    + " | Fault: " + selectedRepair.getReportFault());
+            lblRepairStatusBadge.setText(selectedRepair.getStatus());
+        } else {
+            clearRepairDetails();
+        }
+    }
 
     }
 
