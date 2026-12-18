@@ -6,6 +6,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -141,7 +142,26 @@ public class RepaireManagementController {
 
     @FXML
     void handleAddPartAllocation(ActionEvent event) {
+        if (selectedRepair == null) {
+            showAlert(Alert.AlertType.WARNING, "No Repair Selected", "Please select an active repair first.");
+            return;
+        }
 
+        if (cmbSparePart.getValue() == null || cmbSparePart.getValue().isBlank()) {
+            showAlert(Alert.AlertType.WARNING, "No Part Selected", "Please select a spare part.");
+            return;
+        }
+
+        try {
+            int qty = Integer.parseInt(txtRequestedQty.getText().trim());
+            if (qty <= 0) {
+                showAlert(Alert.AlertType.WARNING, "Invalid Quantity", "Quantity must be greater than 0.");
+                return;
+            }
+
+        } catch (NumberFormatException e) {
+            showAlert(Alert.AlertType.ERROR, "Invalid Input", "Requested quantity must be a valid whole number.");
+        }
     }
 
     @FXML
@@ -239,4 +259,12 @@ public class RepaireManagementController {
 
     public void handleClearSelection(ActionEvent actionEvent) {
     }
+
+private void showAlert(Alert.AlertType type, String title, String message) {
+    Alert alert = new Alert(type);
+    alert.setTitle(title);
+    alert.setHeaderText(null);
+    alert.setContentText(message);
+    alert.showAndWait();
+}
 }
