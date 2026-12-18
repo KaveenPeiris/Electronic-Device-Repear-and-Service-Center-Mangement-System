@@ -5,21 +5,14 @@ import Util.HibernateUtil;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
 public class RepairRepository {
 
-    public static final List<String> ACTIVE_STATUSES = Arrays.asList(
-            "Received",
-            "Diagnosing",
-            "In Progress"
-    );
-
     public List<RepairEntity> getAllRepairs() {
-        try (Session session1 = HibernateUtil.getSession()) {
-            return session1.createQuery(
+        try (Session session = HibernateUtil.getSession()) {
+            return session.createQuery(
                             "FROM RepairEntity r ORDER BY r.repairId DESC",
                             RepairEntity.class
                     )
@@ -30,13 +23,13 @@ public class RepairRepository {
         }
     }
 
-    public List<RepairEntity> getActiveRepairs() {
-        try (Session session1 = HibernateUtil.getSession()) {
-            return session1.createQuery(
+    public List<RepairEntity> getRepairsByStatuses(List<String> statuses) {
+        try (Session session = HibernateUtil.getSession()) {
+            return session.createQuery(
                             "FROM RepairEntity r WHERE r.status IN (:statuses) ORDER BY r.repairId ASC",
                             RepairEntity.class
                     )
-                    .setParameter("statuses", ACTIVE_STATUSES)
+                    .setParameter("statuses", statuses)
                     .getResultList();
         } catch (Exception e) {
             e.printStackTrace();
@@ -45,11 +38,8 @@ public class RepairRepository {
     }
 
     public RepairEntity getRepairById(String repairId) {
-        if (repairId == null || repairId.isBlank()) {
-            return null;
-        }
-        try (Session session1 = HibernateUtil.getSession()) {
-            return session1.get(RepairEntity.class, repairId.trim());
+        try (Session session = HibernateUtil.getSession()) {
+            return session.get(RepairEntity.class, repairId);
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -57,13 +47,10 @@ public class RepairRepository {
     }
 
     public boolean saveRepair(RepairEntity repair) {
-        if (repair == null || repair.getRepairId() == null || repair.getRepairId().isBlank()) {
-            return false;
-        }
         Transaction transaction = null;
-        try (Session session1 = HibernateUtil.getSession()) {
-            transaction = session1.beginTransaction();
-            session1.persist(repair);
+        try (Session session = HibernateUtil.getSession()) {
+            transaction = session.beginTransaction();
+            session.persist(repair);
             transaction.commit();
             return true;
         } catch (Exception e) {
@@ -80,13 +67,10 @@ public class RepairRepository {
     }
 
     public boolean updateRepair(RepairEntity updatedRepair) {
-        if (updatedRepair == null || updatedRepair.getRepairId() == null || updatedRepair.getRepairId().isBlank()) {
-            return false;
-        }
         Transaction transaction = null;
-        try (Session session1 = HibernateUtil.getSession()) {
-            transaction = session1.beginTransaction();
-            RepairEntity existing = session1.get(RepairEntity.class, updatedRepair.getRepairId().trim());
+        try (Session session = HibernateUtil.getSession()) {
+            transaction = session.beginTransaction();
+            RepairEntity existing = session.get(RepairEntity.class, updatedRepair.getRepairId());
 
             if (existing == null) {
                 if (transaction.isActive()) {
@@ -102,7 +86,7 @@ public class RepairRepository {
             existing.setTechnicianNotes(updatedRepair.getTechnicianNotes());
             existing.setEstDate(updatedRepair.getEstDate());
 
-            session1.merge(existing);
+            session.merge(existing);
             transaction.commit();
             return true;
         } catch (Exception e) {
@@ -118,14 +102,11 @@ public class RepairRepository {
         }
     }
 
-    public boolean cancelRepair(String repairId) {
-        if (repairId == null || repairId.isBlank()) {
-            return false;
-        }
+    public boolean updateRepairStatus(String repairId, String status) {
         Transaction transaction = null;
-        try (Session session1 = HibernateUtil.getSession()) {
-            transaction = session1.beginTransaction();
-            RepairEntity existing = session1.get(RepairEntity.class, repairId.trim());
+        try (Session session = HibernateUtil.getSession()) {
+            transaction = session.beginTransaction();
+            RepairEntity existing = session.get(RepairEntity.class, repairId);
 
             if (existing == null) {
                 if (transaction.isActive()) {
@@ -134,8 +115,8 @@ public class RepairRepository {
                 return false;
             }
 
-            existing.setStatus("Cancelled");
-            session1.merge(existing);
+            existing.setStatus(status);
+            session.merge(existing);
             transaction.commit();
             return true;
         } catch (Exception e) {
