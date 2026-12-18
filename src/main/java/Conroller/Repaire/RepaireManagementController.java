@@ -108,6 +108,13 @@ public class RepaireManagementController {
     @FXML
     private TextField txtRequestedQty;
 
+    private void initalize(){
+        loadActiveRepairs();
+        clearRepairDetails();
+    }
+
+
+
     @FXML
     void handleAddPartAllocation(ActionEvent event) {
 
