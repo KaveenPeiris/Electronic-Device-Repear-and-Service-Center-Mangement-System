@@ -75,7 +75,7 @@ public class ViewTechnicianController implements Initializable {
         String status = cmbStatus.getValue() != null ? cmbStatus.getValue() : "Available";
 
         if (name.isEmpty() || contact.isEmpty() || specialization == null || specialization.isBlank()) {
-            showAlert(Alert.AlertType.WARNING, "Full Name, Contact සහ Specialization අනිවාර්යයි.");
+            showAlert(Alert.AlertType.WARNING, "Required Fields Empty");
             return;
         }
 
@@ -87,12 +87,12 @@ public class ViewTechnicianController implements Initializable {
         boolean saved = technicianRepository.addTechnician(dto);
 
         if (!saved) {
-            showAlert(Alert.AlertType.ERROR, "Technician database එකට save කරන්න බැරි වුණා.");
+            showAlert(Alert.AlertType.ERROR, "Unable to Save Technician");
             return;
         }
 
         this.addedTechnicianDisplay = techId + " - " + name;
-        showAlert(Alert.AlertType.INFORMATION, "Technician (" + techId + ") සාර්ථකව save වුණා.");
+        showAlert(Alert.AlertType.INFORMATION, "Technician (" + techId + ") The technician details have been successfully saved");
         closeWindow();
     }
 

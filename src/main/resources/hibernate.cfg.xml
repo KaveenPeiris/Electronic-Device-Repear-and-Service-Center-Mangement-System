@@ -9,5 +9,8 @@
         <mapping class="Model.entity.RepairEntity"/>
         <mapping class="Model.entity.DeviceIntakeEntity"/>
         <mapping class="Model.entity.CustomerEntity"/>
+        <mapping class="Model.entity.InvoiceEntity"/>
+        <mapping class="Model.entity.PartsAllocationEntity"/>
+        <mapping class="Model.entity.SparepartsEntity"/>
     </session-factory>
 </hibernate-configuration>

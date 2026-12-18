@@ -414,7 +414,7 @@ public class SperetPartsConroller implements Initializable {
 
     @FXML
     void handleNavDashboard(ActionEvent event) {
-        SceneManager.switchPage("/View/dashboard.fxml");
+        SceneManager.switchPage("/View/maindashbord.fxml");
     }
 
     @FXML

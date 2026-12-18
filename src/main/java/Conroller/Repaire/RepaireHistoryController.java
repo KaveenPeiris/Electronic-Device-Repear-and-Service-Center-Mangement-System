@@ -126,7 +126,7 @@ public class RepaireHistoryController {
 
     @FXML
     void handleNavDashboard(ActionEvent event) {
-        SceneManager.switchPage("/View/dashboard.fxml");
+        SceneManager.switchPage("/View/maindashbord.fxml");
     }
 
     @FXML
