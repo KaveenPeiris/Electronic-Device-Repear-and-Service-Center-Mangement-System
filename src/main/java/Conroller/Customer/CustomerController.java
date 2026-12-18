@@ -293,7 +293,7 @@ public class CustomerController implements Initializable {
 
     @FXML
     void handleNavDashboard(ActionEvent event) {
-        SceneManager.switchPage("/View/dashboard.fxml");
+        SceneManager.switchPage("/View/maindashbord.fxml");
     }
 
     private void handleSearch(String query) {
