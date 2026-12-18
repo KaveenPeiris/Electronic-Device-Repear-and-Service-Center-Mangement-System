@@ -61,6 +61,26 @@ public boolean saveRepair() {
         e.printStackTrace();
         return false;
     }
+    existing.setStatus(updateRepair.getStatus());
+    existing.setServiceCharge(updateRepair.getServiceCharge());
+    existing.setStatusTechnician(updateRepair.getTechnician());
+    existing.setStatusDiganosisDetails(updateRepair.getDiganosisDetails());
+    existing.setStatusTechnicainNots(updateRepair.getTechnicainNots());
+    existing.setStatusEstDate(updateRepair.getEstDate());
 
-}
+    session.merge(existing);
+    transaction.commit();
+
+}catch(Exception e){
+        if (transaction != null && transaction.isActive()){
+            try {
+                transaction.rollback();
+            }catch (Exception rollbackEx){
+                rollbackEx.printStackTrace();
+            }
+
+        }
+        e.printStackTrace();
+        return false;
+    }
 }
