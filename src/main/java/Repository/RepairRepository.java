@@ -83,4 +83,27 @@ public boolean saveRepair() {
         e.printStackTrace();
         return false;
     }
+
+    public boolean cancleRepair(String repairId){
+        if (repairId == null || repairId.isBlank()){
+            return false;
+        }
+        Transaction transaction = null;
+        try (Session session1 = HibernateUtil.getSession()){
+            transaction =- session1.beginTransaction();
+            RepairEntity existing = session1.get(RepairEntity.class,repairId.trim())
+
+            if (existing == null) {
+                try {
+                    transaction.rollback();
+                }catch (Exception rollbackEx){
+                    rollbackEx.printStackTrace();
+                }
+
+            }
+        }
+            e.printStackTrace();
+            return false;
+    }
 }
+
