@@ -338,7 +338,7 @@ public class RepaireManagementController {
 
     @FXML void handleLogout(ActionEvent event) { SceneManager.switchPage("/View/loginpage.fxml"); }
     @FXML void handleNavCustomers(ActionEvent event) { SceneManager.switchPage("/View/customermanagemet.fxml"); }
-    @FXML void handleNavDashboard(ActionEvent event) { SceneManager.switchPage("/View/dashboard.fxml"); }
+    @FXML void handleNavDashboard(ActionEvent event) { SceneManager.switchPage("/View/maindashbord.fxml"); }
     @FXML void handleNavDeviceIntake(ActionEvent event) { SceneManager.switchPage("/View/deviceIntake.fxml"); }
     @FXML void handleNavHistory(ActionEvent event) { SceneManager.switchPage("/View/repairehistory.fxml"); }
     @FXML void handleNavInvoices(ActionEvent event) { SceneManager.switchPage("/View/inoviceandpayament.fxml"); }
